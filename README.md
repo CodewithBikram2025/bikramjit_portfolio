@@ -5,7 +5,7 @@
 
 - 🌱 I’m currently learning **AI**
 
-- 👨‍💻 All of my projects are available at [https://portfolio-2025-rho-jet.vercel.app/](https://portfolio-2025-rho-jet.vercel.app/)
+- 👨‍💻 All of my projects are available at [https://bikramjit-portfolio.vercel.app/]([(https://bikramjit-portfolio.vercel.app/)])
 
 - 📫 How to reach me **pakhirab613@gmail.com**
 
