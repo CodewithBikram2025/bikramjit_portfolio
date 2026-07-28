@@ -7,27 +7,27 @@
 
     <!-- SEO Meta Tags -->
     <meta name="description"
-        content="Bikramjit | Professional Full Stack Developer specializing in high-performance NeoBrutalist web experiences. Let's build the future with raw aesthetics.">
+        content="Bikramjit | Professional Full Stack Developer specializing in high-performance NeoBrutalist & 3D web experiences. Let's build the future with raw aesthetics.">
     <meta name="keywords"
-        content="Bikramjit, Full Stack Developer, NeoBrutalist, Portfolio, Web Development, UI/UX, Javascript, React">
+        content="Bikramjit, Full Stack Developer, NeoBrutalist, 3D Portfolio, Web Development, UI/UX, Javascript, React, Three.js">
     <meta name="author" content="Bikramjit">
     <link rel="canonical" href="https://bikramjit-portfolio.vercel.app">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://bikramjit-portfolio.vercel.app//">
-    <meta property="og:title" content="BIKRAMJIT | Full Stack Brutalist">
+    <meta property="og:url" content="https://bikramjit-portfolio.vercel.app/">
+    <meta property="og:title" content="BIKRAMJIT | Full Stack 3D Brutalist">
     <meta property="og:description"
-        content="Professional Full Stack Developer specializing in high-performance NeoBrutalist web experiences.">
+        content="Professional Full Stack Developer specializing in high-performance NeoBrutalist 3D web experiences.">
     <meta property="og:image" content="https://bikramjit-portfolio.vercel.app/Assets/images/phisgaurd.png">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://bikramjit-portfolio.vercel.app/">
-    <meta property="twitter:title" content="BIKRAMJIT | Full Stack Brutalist">
+    <meta property="twitter:title" content="BIKRAMJIT | Full Stack 3D Brutalist">
     <meta property="twitter:description"
-        content="Professional Full Stack Developer specializing in high-performance NeoBrutalist web experiences.">
-    <meta property="twitter:image" content="https://bikramjit-portfolio.vercel.app//Assets/images/phisgaurd.png">
+        content="Professional Full Stack Developer specializing in high-performance NeoBrutalist 3D web experiences.">
+    <meta property="twitter:image" content="https://bikramjit-portfolio.vercel.app/Assets/images/phisgaurd.png">
 
     <!-- Google Tag Manager -->
     <script>(function (w, d, s, l, i) {
@@ -39,7 +39,7 @@
                     'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
         })(window, document, 'script', 'dataLayer', 'GTM-TLNG322R');</script>
     <!-- End Google Tag Manager -->
-    <title>BIKRAMJIT | Full Stack Brutalist</title>
+    <title>BIKRAMJIT | Full Stack 3D Brutalist</title>
 
     <!-- Theme & Performance -->
     <meta name="theme-color" content="#121212">
@@ -52,22 +52,27 @@
     {
       "@context": "https://schema.org",
       "@type": "Person",
-      "name": "BIkramjit",
+      "name": "Bikramjit",
       "url": "https://bikramjit-portfolio.vercel.app/",
       "jobTitle": "Full Stack Developer",
-      "image": "https://bikramjit-portfolio.vercel.app//Assets/images/logo.png",
+      "image": "https://bikramjit-portfolio.vercel.app/Assets/images/logo.png",
       "knowsAbout": ["React", "Python", "Java", "Node.js", "Django", "Three.js", "UI/UX Design", "NeoBrutalist Design"],
       "sameAs": [
         "https://github.com/CodewithBikram2025",
         "https://leetcode.com/u/bikram_2028/"
       ],
-      "description": "Professional Full Stack Developer specializing in high-performance NeoBrutalist web experiences. Let's build the future with raw aesthetics."
+      "description": "Professional Full Stack Developer specializing in high-performance NeoBrutalist 3D web experiences."
     }
     </script>
 
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
+    <!-- Remix Icons -->
     <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+
+    <!-- Three.js Library for 3D Canvas Scene -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link type="logo" rel="icon" href="Assets/images/title_icon.png">
@@ -110,13 +115,31 @@
         /* Base Styles */
         body {
             cursor: none;
-            /* We use a custom cursor */
             background-color: #FFFDF5;
             background-image:
                 radial-gradient(#000 1px, transparent 1px),
-                linear-gradient(to right, #e5e5e5 1px, transparent 1px),
-                linear-gradient(to bottom, #e5e5e5 1px, transparent 1px);
+                linear-gradient(to right, rgba(0,0,0,0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0,0,0,0.05) 1px, transparent 1px);
             background-size: 40px 40px, 100px 100px, 100px 100px;
+            overflow-x: hidden;
+        }
+
+        /* 3D WebGL Canvas Layer */
+        #webgl-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Interactive 3D Perspective Card Tilt */
+        .card-3d {
+            transition: transform 0.15s ease-out, box-shadow 0.2s ease;
+            transform-style: preserve-3d;
+            will-change: transform;
         }
 
         /* Custom Cursor */
@@ -143,39 +166,14 @@
             animation-play-state: paused;
         }
 
-        .marquee-content-reverse {
-            display: inline-block;
-            animation: scroll-reverse 20s linear infinite;
-        }
-
         @keyframes scroll {
-            0% {
-                transform: translateX(0);
-            }
-
-            100% {
-                transform: translateX(-50%);
-            }
-        }
-
-        @keyframes scroll-reverse {
-            0% {
-                transform: translateX(-50%);
-            }
-
-            100% {
-                transform: translateX(0);
-            }
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
         }
 
         @keyframes infinite-marquee {
-            0% {
-                transform: translateX(0);
-            }
-
-            100% {
-                transform: translateX(-50%);
-            }
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
         }
 
         .animate-marquee {
@@ -188,16 +186,13 @@
             animation-play-state: paused;
         }
 
-        /* Hide scrollbar for a cleaner marquee look */
         .marquee-container::-webkit-scrollbar {
             display: none;
         }
 
         .marquee-container {
             -ms-overflow-style: none;
-            /* IE and Edge */
             scrollbar-width: none;
-            /* Firefox */
         }
 
         /* Reveal Animation */
@@ -219,44 +214,31 @@
         }
 
         @keyframes glitch-anim {
-            0% {
-                transform: translate(0)
-            }
-
-            20% {
-                transform: translate(-2px, 2px)
-            }
-
-            40% {
-                transform: translate(-2px, -2px)
-            }
-
-            60% {
-                transform: translate(2px, 2px)
-            }
-
-            80% {
-                transform: translate(2px, -2px)
-            }
-
-            100% {
-                transform: translate(0)
-            }
+            0% { transform: translate(0) }
+            20% { transform: translate(-2px, 2px) }
+            40% { transform: translate(-2px, -2px) }
+            60% { transform: translate(2px, 2px) }
+            80% { transform: translate(2px, -2px) }
+            100% { transform: translate(0) }
         }
     </style>
 </head>
 
-<body class="text-neo-black font-display antialiased selection:bg-neo-black selection:text-neo-yellow">
+<body class="text-neo-black font-display antialiased selection:bg-neo-black selection:text-neo-yellow relative">
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TLNG322R" height="0" width="0"
             style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
 
+    <!-- Interactive 3D Canvas Background -->
+    <canvas id="webgl-bg"></canvas>
+
+    <!-- Custom Cursor -->
     <div id="cursor" class="w-6 h-6 bg-white rounded-full border-2 border-black hidden lg:block"></div>
 
-    <div class="fixed top-0 left-0 h-2 bg-neo-green z-[60] border-b-2 border-black" id="progressBar" style="width: 0%">
-    </div>
+    <!-- Scroll Progress Bar -->
+    <div class="fixed top-0 left-0 h-2 bg-neo-green z-[60] border-b-2 border-black" id="progressBar" style="width: 0%"></div>
 
+    <!-- Navigation Header -->
     <nav class="fixed top-0 w-full z-50 px-4 py-4 pointer-events-none">
         <div class="max-w-7xl mx-auto flex justify-between items-center pointer-events-auto">
             <a href="#"
@@ -274,27 +256,22 @@
                 <a href="#projects"
                     class="px-3 py-1 font-mono font-bold text-sm hover:bg-black hover:text-white transition-colors cursor-hover">/WORK</a>
                 <a href="#contact"
-                    class="px-3 py-1 font-mono font-bold text-sm bg-neo-yellow border border-black hover:bg-neo-pink transition-colors cursor-hover">HIRE
-                    ME</a>
+                    class="px-3 py-1 font-mono font-bold text-sm bg-neo-yellow border border-black hover:bg-neo-pink transition-colors cursor-hover">HIRE ME</a>
             </div>
         </div>
     </nav>
 
+    <!-- Hero Section -->
     <section
         class="min-h-screen flex flex-col justify-center items-center px-4 pt-20 relative overflow-hidden border-b-4 border-black">
-        <div
-            class="absolute top-1/3 left-[10%] w-16 h-16 bg-neo-blue border-4 border-black shadow-hard animate-bounce hidden lg:block rotate-12">
-        </div>
-        <div
-            class="absolute bottom-1/3 right-[10%] w-24 h-24 bg-neo-pink rounded-full border-4 border-black shadow-hard hidden lg:block animate-pulse">
-        </div>
-        <div class="absolute top-20 right-20 text-9xl opacity-5 font-black select-none pointer-events-none">CODE</div>
+        
+        <div class="absolute top-20 right-20 text-9xl opacity-5 font-black select-none pointer-events-none">3D CODE</div>
 
         <div class="relative z-10 text-center max-w-5xl">
             <div
-                class="inline-block bg-neo-white border-2 border-black px-4 py-1 mb-6 shadow-hard rotate-[-2deg] reveal">
+                class="inline-block bg-neo-white border-2 border-black px-4 py-1 mb-6 shadow-hard rotate-[-2deg] reveal card-3d">
                 <span class="font-mono font-bold text-neo-green bg-black px-2 mr-2">●</span>
-                <span class="font-mono font-bold">SYSTEM STATUS: ONLINE</span>
+                <span class="font-mono font-bold">SYSTEM STATUS: 3D_MATRIX_ONLINE</span>
             </div>
 
             <h1
@@ -304,34 +281,36 @@
             </h1>
 
             <p
-                class="font-mono text-lg md:text-2xl max-w-2xl mx-auto mb-10 bg-neo-yellow border-2 border-black p-4 shadow-hard reveal rotate-1">
-                I build digital products that refuse to be boring. <br>
-                <b>React • Python • JavaScript • Node</b>
+                class="font-mono text-lg md:text-2xl max-w-2xl mx-auto mb-10 bg-neo-yellow border-2 border-black p-4 shadow-hard reveal rotate-1 card-3d">
+                I build 3D interactive web experiences that refuse to be boring. <br>
+                <b>React • Three.js • Python • JavaScript • Node</b>
             </p>
 
             <div class="flex flex-col md:flex-row justify-center gap-6 reveal">
                 <a href="#projects"
-                    class="bg-black text-white border-2 border-black px-10 py-5 text-xl font-bold shadow-hard hover:bg-neo-green hover:text-black hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all cursor-hover">
+                    class="bg-black text-white border-2 border-black px-10 py-5 text-xl font-bold shadow-hard hover:bg-neo-green hover:text-black hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all cursor-hover card-3d">
                     VIEW DATABASE
                 </a>
                 <a href="Bikramjit_Pakhira_Resume (2).pdf" download
-                    class="bg-neo-white text-black border-2 border-black px-10 py-5 text-xl font-bold shadow-hard hover:bg-neo-pink hover:text-black hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all cursor-hover flex items-center justify-center gap-2">
+                    class="bg-neo-white text-black border-2 border-black px-10 py-5 text-xl font-bold shadow-hard hover:bg-neo-pink hover:text-black hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all cursor-hover flex items-center justify-center gap-2 card-3d">
                     <i class="ri-download-line"></i> DOWNLOAD CV
                 </a>
             </div>
         </div>
     </section>
 
+    <!-- Marquee Bar -->
     <div class="border-b-4 border-black bg-neo-blue py-3 relative z-20">
         <div class="marquee-container font-mono font-bold text-2xl text-white">
             <div class="marquee-content">
-                /// OPEN FOR WORK /// FULL STACK DEVELOPMENT /// UI/UX DESIGN /// WEB3 READY /// ACCESSIBLE /// FAST ///
+                /// OPEN FOR WORK /// FULL STACK DEVELOPMENT /// UI/UX DESIGN /// THREE.JS 3D READY /// ACCESSIBLE /// FAST ///
                 SECURE /// OPEN FOR WORK /// FULL STACK DEVELOPMENT ///
             </div>
         </div>
     </div>
 
-    <section id="about" class="py-24 px-4 max-w-7xl mx-auto border-x-4 border-black bg-white my-12 shadow-hard-lg">
+    <!-- About Section -->
+    <section id="about" class="py-24 px-4 max-w-7xl mx-auto border-x-4 border-black bg-white my-12 shadow-hard-lg relative z-10 card-3d">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-12">
             <div class="md:col-span-4 reveal">
                 <div class="aspect-square bg-gray-200 border-4 border-black relative shadow-hard overflow-hidden group">
@@ -345,16 +324,16 @@
                 <h2 class="text-6xl font-black uppercase mb-6">Who am I?</h2>
                 <p class="font-mono text-xl leading-relaxed mb-6">
                     I am Bikramjit Pakhira. A creative developer who believes the web has become too sanitized. I bring <span
-                        class="bg-neo-yellow px-1 border border-black">personality</span> back to code. I have a strong interest in Web Development, AI/ML and Data Analytics, and I love exploring new technologies that shape the future. I enjoy turning ideas into real-world projects and continuously improving my skills.
+                        class="bg-neo-yellow px-1 border border-black">personality & 3D space</span> back to code. I have a strong interest in Web Development, AI/ML and Data Analytics, and I love exploring 3D interactive graphics that shape the web.
                 </p>
                 <p class="font-mono text-lg mb-8 text-gray-600 border-l-4 border-neo-purple pl-4">
-                    > Specialized in Designing and Web Development.<br>
-                    > Obsessed with Perfection and AI.<br>
-                    > DSA and AI/ML Enthusiast<br>
+                    > Specialized in Designing, 3D Graphics, and Web Development.<br>
+                    > Obsessed with Visual Effects, Three.js, and AI.<br>
+                    > DSA and AI/ML Enthusiast.<br>
                     > 2+ years of shipping code that works.
                 </p>
 
-                <div class="flex gap-4">
+                <div class="flex gap-4 flex-wrap">
                     <div class="bg-neo-black text-white px-4 py-2 font-mono text-sm border-2 border-transparent">
                         📍 LOCATION: KOLKATA
                     </div>
@@ -366,11 +345,8 @@
         </div>
     </section>
 
-    <section id="skills" class="py-20 bg-neo-black text-neo-white border-y-4 border-black relative overflow-hidden">
-        <div class="absolute inset-0 opacity-20"
-            style="background-image: linear-gradient(#333 1px, transparent 1px), linear-gradient(90deg, #333 1px, transparent 1px); background-size: 40px 40px;">
-        </div>
-
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-neo-black text-neo-white border-y-4 border-black relative overflow-hidden z-10">
         <div class="max-w-[1400px] mx-auto px-4 relative z-10">
             <div class="flex flex-col md:flex-row justify-between items-end mb-12 border-b-4 border-white pb-4">
                 <h2 class="text-6xl md:text-8xl font-black uppercase text-white tracking-tighter">
@@ -378,550 +354,118 @@
                 </h2>
                 <div class="flex items-center gap-2 mb-2 md:mb-4">
                     <div class="w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
-                    <p class="font-mono text-neo-green text-sm font-bold">/// SYSTEM_OPTIMIZED</p>
+                    <p class="font-mono text-neo-green text-sm font-bold">/// SYSTEM_3D_ACCELERATED</p>
                 </div>
             </div>
 
             <div class="flex flex-wrap justify-center md:justify-start">
+                <div class="group w-1/2 sm:w-1/3 md:w-1/4 lg:w-1/6 xl:w-[12.5%] h-24 border-r-2 border-b-2 border-white/20 bg-neo-black hover:bg-neo-green transition-all relative cursor-hover flex flex-col items-center justify-center p-2 card-3d">
+                    <div class="text-neo-green group-hover:text-black font-mono text-xs mb-1 opacity-50">>_ 3D ENGINE</div>
+                    <div class="text-white group-hover:text-black font-black font-display text-xl uppercase">THREE.JS</div>
+                </div>
 
-                <div
-                    class="group w-1/2 sm:w-1/3 md:w-1/4 lg:w-1/6 xl:w-[12.5%] h-24 border-r-2 border-b-2 border-white/20 bg-neo-black hover:bg-white transition-all duration-0 hover:z-10 relative cursor-hover flex flex-col items-center justify-center p-2">
-                    <div class="text-neo-green group-hover:text-black font-mono text-xs mb-1 opacity-50">>_ LIBRARY
-                    </div>
+                <div class="group w-1/2 sm:w-1/3 md:w-1/4 lg:w-1/6 xl:w-[12.5%] h-24 border-r-2 border-b-2 border-white/20 bg-neo-black hover:bg-white transition-all relative cursor-hover flex flex-col items-center justify-center p-2 card-3d">
+                    <div class="text-neo-green group-hover:text-black font-mono text-xs mb-1 opacity-50">>_ LIBRARY</div>
                     <div class="text-white group-hover:text-black font-black font-display text-xl uppercase">REACT</div>
                 </div>
 
-                <div
-                    class="group w-1/2 sm:w-1/3 md:w-1/4 lg:w-1/6 xl:w-[12.5%] h-24 border-r-2 border-b-2 border-white/20 bg-neo-black hover:bg-neo-yellow transition-all duration-0 hover:z-10 relative cursor-hover flex flex-col items-center justify-center p-2">
-                    <div class="text-neo-green group-hover:text-black font-mono text-xs mb-1 opacity-50">>_ FRAMEWORK
-                    </div>
-                    <div class="text-white group-hover:text-black font-black font-display text-xl uppercase">NEXT.JS
-                    </div>
+                <div class="group w-1/2 sm:w-1/3 md:w-1/4 lg:w-1/6 xl:w-[12.5%] h-24 border-r-2 border-b-2 border-white/20 bg-neo-black hover:bg-neo-yellow transition-all relative cursor-hover flex flex-col items-center justify-center p-2 card-3d">
+                    <div class="text-neo-green group-hover:text-black font-mono text-xs mb-1 opacity-50">>_ FRAMEWORK</div>
+                    <div class="text-white group-hover:text-black font-black font-display text-xl uppercase">NEXT.JS</div>
                 </div>
 
-                <div
-                    class="group w-1/2 sm:w-1/3 md:w-1/4 lg:w-1/6 xl:w-[12.5%] h-24 border-r-2 border-b-2 border-white/20 bg-neo-black hover:bg-neo-blue transition-all duration-0 hover:z-10 relative cursor-hover flex flex-col items-center justify-center p-2">
-                    <div class="text-neo-green group-hover:text-black font-mono text-xs mb-1 opacity-50">>_ LANGUAGE
-                    </div>
-                    <div class="text-white group-hover:text-black font-black font-display text-xl uppercase">Python
-                    </div>
+                <div class="group w-1/2 sm:w-1/3 md:w-1/4 lg:w-1/6 xl:w-[12.5%] h-24 border-r-2 border-b-2 border-white/20 bg-neo-black hover:bg-neo-blue transition-all relative cursor-hover flex flex-col items-center justify-center p-2 card-3d">
+                    <div class="text-neo-green group-hover:text-black font-mono text-xs mb-1 opacity-50">>_ LANGUAGE</div>
+                    <div class="text-white group-hover:text-black font-black font-display text-xl uppercase">Python</div>
                 </div>
 
-                <div
-                    class="group w-1/2 sm:w-1/3 md:w-1/4 lg:w-1/6 xl:w-[12.5%] h-24 border-r-2 border-b-2 border-white/20 bg-neo-black hover:bg-neo-green transition-all duration-0 hover:z-10 relative cursor-hover flex flex-col items-center justify-center p-2">
-                    <div class="text-neo-green group-hover:text-black font-mono text-xs mb-1 opacity-50">>_ BACKEND
-                    </div>
-                    <div class="text-white group-hover:text-black font-black font-display text-xl uppercase">NODE.JS
-                    </div>
+                <div class="group w-1/2 sm:w-1/3 md:w-1/4 lg:w-1/6 xl:w-[12.5%] h-24 border-r-2 border-b-2 border-white/20 bg-neo-black hover:bg-neo-green transition-all relative cursor-hover flex flex-col items-center justify-center p-2 card-3d">
+                    <div class="text-neo-green group-hover:text-black font-mono text-xs mb-1 opacity-50">>_ BACKEND</div>
+                    <div class="text-white group-hover:text-black font-black font-display text-xl uppercase">NODE.JS</div>
                 </div>
 
-                <div
-                    class="group w-1/2 sm:w-1/3 md:w-1/4 lg:w-1/6 xl:w-[12.5%] h-24 border-r-2 border-b-2 border-white/20 bg-neo-black hover:bg-neo-pink transition-all duration-0 hover:z-10 relative cursor-hover flex flex-col items-center justify-center p-2">
-                    <div class="text-neo-green group-hover:text-black font-mono text-xs mb-1 opacity-50">>_ STYLING
-                    </div>
-                    <div class="text-white group-hover:text-black font-black font-display text-xl uppercase">TAILWIND
-                    </div>
+                <div class="group w-1/2 sm:w-1/3 md:w-1/4 lg:w-1/6 xl:w-[12.5%] h-24 border-r-2 border-b-2 border-white/20 bg-neo-black hover:bg-neo-pink transition-all relative cursor-hover flex flex-col items-center justify-center p-2 card-3d">
+                    <div class="text-neo-green group-hover:text-black font-mono text-xs mb-1 opacity-50">>_ STYLING</div>
+                    <div class="text-white group-hover:text-black font-black font-display text-xl uppercase">TAILWIND</div>
                 </div>
 
-                <div
-                    class="group w-1/2 sm:w-1/3 md:w-1/4 lg:w-1/6 xl:w-[12.5%] h-24 border-r-2 border-b-2 border-white/20 bg-neo-black hover:bg-neo-purple transition-all duration-0 hover:z-10 relative cursor-hover flex flex-col items-center justify-center p-2">
+                <div class="group w-1/2 sm:w-1/3 md:w-1/4 lg:w-1/6 xl:w-[12.5%] h-24 border-r-2 border-b-2 border-white/20 bg-neo-black hover:bg-neo-purple transition-all relative cursor-hover flex flex-col items-center justify-center p-2 card-3d">
                     <div class="text-neo-green group-hover:text-black font-mono text-xs mb-1 opacity-50">>_ DATA</div>
                     <div class="text-white group-hover:text-black font-black font-display text-xl uppercase">MySQL</div>
                 </div>
 
-                <div
-                    class="group w-1/2 sm:w-1/3 md:w-1/4 lg:w-1/6 xl:w-[12.5%] h-24 border-r-2 border-b-2 border-white/20 bg-neo-black hover:bg-neo-orange transition-all duration-0 hover:z-10 relative cursor-hover flex flex-col items-center justify-center p-2">
-                    <div class="text-neo-green group-hover:text-black font-mono text-xs mb-1 opacity-50">>_ CORE</div>
-                    <div class="text-white group-hover:text-black font-black font-display text-xl uppercase">HTML5</div>
-                </div>
-
-                <div
-                    class="group w-1/2 sm:w-1/3 md:w-1/4 lg:w-1/6 xl:w-[12.5%] h-24 border-r-2 border-b-2 border-white/20 bg-neo-black hover:bg-white transition-all duration-0 hover:z-10 relative cursor-hover flex flex-col items-center justify-center p-2">
-                    <div class="text-neo-green group-hover:text-black font-mono text-xs mb-1 opacity-50">>_ VERSION
-                    </div>
-                    <div class="text-white group-hover:text-black font-black font-display text-xl uppercase">GIT</div>
-                </div>
-
-                <div
-                    class="group w-1/2 sm:w-1/3 md:w-1/4 lg:w-1/6 xl:w-[12.5%] h-24 border-r-2 border-b-2 border-white/20 bg-neo-black hover:bg-white transition-all duration-0 hover:z-10 relative cursor-hover flex flex-col items-center justify-center p-2">
-                    <div class="text-neo-green group-hover:text-black font-mono text-xs mb-1 opacity-50">>_ STYLING</div>
-                    <div class="text-white group-hover:text-black font-black font-display text-xl uppercase">CSS
-                    </div>
-                </div>
-
-                <div
-                    class="group w-1/2 sm:w-1/3 md:w-1/4 lg:w-1/6 xl:w-[12.5%] h-24 border-r-2 border-b-2 border-white/20 bg-neo-black hover:bg-neo-blue transition-all duration-0 hover:z-10 relative cursor-hover flex flex-col items-center justify-center p-2">
-                    <div class="text-neo-green group-hover:text-black font-mono text-xs mb-1 opacity-50">>_ OPS</div>
-                    <div class="text-white group-hover:text-black font-black font-display text-xl uppercase">GitHub
-                    </div>
-                </div>
-
-                <div
-                    class="group w-1/2 sm:w-1/3 md:w-1/4 lg:w-1/6 xl:w-[12.5%] h-24 border-r-2 border-b-2 border-white/20 bg-neo-black hover:bg-neo-orange transition-all duration-0 hover:z-10 relative cursor-hover flex flex-col items-center justify-center p-2">
-                    <div class="text-neo-green group-hover:text-black font-mono text-xs mb-1 opacity-50">>_ LANGUAGE
-                    </div>
+                <div class="group w-1/2 sm:w-1/3 md:w-1/4 lg:w-1/6 xl:w-[12.5%] h-24 border-r-2 border-b-2 border-white/20 bg-neo-black hover:bg-neo-orange transition-all relative cursor-hover flex flex-col items-center justify-center p-2 card-3d">
+                    <div class="text-neo-green group-hover:text-black font-mono text-xs mb-1 opacity-50">>_ LANGUAGE</div>
                     <div class="text-white group-hover:text-black font-black font-display text-xl uppercase">JavaScript</div>
-                </div>
-
-                <div
-                    class="group w-1/2 sm:w-1/3 md:w-1/4 lg:w-1/6 xl:w-[12.5%] h-24 border-r-2 border-b-2 border-white/20 bg-neo-black hover:bg-neo-yellow transition-all duration-0 hover:z-10 relative cursor-hover flex flex-col items-center justify-center p-2">
-                    <div class="text-neo-green group-hover:text-black font-mono text-xs mb-1 opacity-50">>_ FRAMEWORK
-                    </div>
-                    <div class="text-white group-hover:text-black font-black font-display text-xl uppercase">Django
-                    </div>
-                </div>
-
-                <div
-                    class="group w-1/2 sm:w-1/3 md:w-1/4 lg:w-1/6 xl:w-[12.5%] h-24 border-r-2 border-b-2 border-white/20 bg-neo-black hover:bg-neo-pink transition-all duration-0 hover:z-10 relative cursor-hover flex flex-col items-center justify-center p-2">
-                    <div class="text-neo-green group-hover:text-black font-mono text-xs mb-1 opacity-50">>_ LANGUAGE
-                    </div>
-                    <div class="text-white group-hover:text-black font-black font-display text-xl uppercase">PHP</div>
-                </div>
-
-                <div
-                    class="group w-1/2 sm:w-1/3 md:w-1/4 lg:w-1/6 xl:w-[12.5%] h-24 border-r-2 border-b-2 border-white/20 bg-neo-black hover:bg-white transition-all duration-0 hover:z-10 relative cursor-hover flex flex-col items-center justify-center p-2">
-                    <div class="text-neo-green group-hover:text-black font-mono text-xs mb-1 opacity-50">>_ FRAMEWORK
-                    </div>
-                    <div class="text-white group-hover:text-black font-black font-display text-xl uppercase">LARAVEL
-                    </div>
-                </div>
-
-                <div
-                    class="group w-1/2 sm:w-1/3 md:w-1/4 lg:w-1/6 xl:w-[12.5%] h-24 border-r-2 border-b-2 border-white/20 bg-neo-black hover:bg-neo-green transition-all duration-0 hover:z-10 relative cursor-hover flex flex-col items-center justify-center p-2">
-                    <div class="text-neo-green group-hover:text-black font-mono text-xs mb-1 opacity-50">>_ 3D</div>
-                    <div class="text-white group-hover:text-black font-black font-display text-xl uppercase">THREE.JS
-                    </div>
-                </div>
-
-                <div
-                    class="group w-1/2 sm:w-1/3 md:w-1/4 lg:w-1/6 xl:w-[12.5%] h-24 border-r-2 border-b-2 border-white/20 bg-neo-black hover:bg-neo-purple transition-all duration-0 hover:z-10 relative cursor-hover flex flex-col items-center justify-center p-2">
-                    <div class="text-neo-green group-hover:text-black font-mono text-xs mb-1 opacity-50">>_ LANGUAGE
-                    </div>
-                    <div class="text-white group-hover:text-black font-black font-display text-xl uppercase">C/C++</div>
                 </div>
             </div>
 
             <div class="border-t-4 border-white mt-8 pt-4 flex justify-between font-mono text-xs text-gray-500">
                 <span>TOTAL_NODES: 16</span>
-                <span>MEMORY_USAGE: 128MB</span>
+                <span>3D_SHADERS: ENABLED</span>
             </div>
         </div>
     </section>
 
-    <section id="experience" class="py-24 px-4 max-w-7xl mx-auto">
-    <h2 class="text-5xl md:text-8xl font-black uppercase mb-12 tracking-tighter text-center">
-        Career<span class="text-neo-red">_Journey</span>
-    </h2>
+    <!-- Experience / Career Journey Section -->
+    <section id="experience" class="py-24 px-4 max-w-7xl mx-auto relative z-10">
+        <h2 class="text-5xl md:text-8xl font-black uppercase mb-12 tracking-tighter text-center">
+            Career<span class="text-neo-red">_Journey</span>
+        </h2>
 
-    <div class="relative border-l-4 border-black ml-4 md:ml-10 space-y-12">
-
-        <!-- EDUCATION -->
-        <div class="reveal relative pl-8 md:pl-16">
-            <div class="absolute -left-[14px] top-2 w-6 h-6 bg-neo-green border-4 border-black"></div>
-            <div class="bg-white border-4 border-black p-6 shadow-hard hover:shadow-hard-xl transition-all">
-                <h3 class="text-3xl font-black uppercase mb-4">Education</h3>
-
-                <p class="font-mono font-bold text-lg">B.Tech – Computer Science & Engineering</p>
-                <p class="font-mono">B.P. Poddar Institute of Management & Technology, Kolkata</p>
-                <span class="font-mono text-sm bg-black text-white px-2 py-1">Dec 2024 – Dec 2028 | CGPA: 7.5</span>
-
-                <div class="mt-4">
-                    <p class="font-mono font-bold">Higher Secondary (Class XII)</p>
-                    <p class="font-mono">Ghatal Vidyasagar High School</p>
-                    <span class="font-mono text-sm bg-black text-white px-2 py-1">66.60% | 2022 – 2024</span>
-                </div>
-
-                <div class="mt-4">
-                    <p class="font-mono font-bold">Secondary (Class X)</p>
-                    <p class="font-mono">Ghatal Vidyasagar High School</p>
-                    <span class="font-mono text-sm bg-black text-white px-2 py-1">88.85% | 2021 – 2022</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- CODEALPHA -->
-        <div class="reveal relative pl-8 md:pl-16">
-            <div class="absolute -left-[14px] top-2 w-6 h-6 bg-neo-yellow border-4 border-black"></div>
-            <div class="bg-white border-4 border-black p-6 shadow-hard hover:shadow-hard-xl transition-all">
-                <div class="flex justify-between items-center mb-4 border-b pb-2">
-                    <h3 class="text-2xl font-black uppercase">Frontend Developer Intern</h3>
-                    <span class="font-mono bg-black text-white px-2 py-1">Jun 2025 – July 2025</span>
-                </div>
-                <p class="font-mono text-neo-yellow font-bold mb-2">@ CodeAlpha</p>
-                <ul class="list-disc list-inside font-mono text-gray-700">
-                    <li>Built responsive UI using React.js, HTML5, CSS3</li>
-                    <li>Reduced frontend bugs by ~30% with optimized design implementation</li>
-                    <li>Improved component reusability for faster development cycles</li>
-                </ul>
-            </div>
-        </div>
-
-        <!-- ELITE CODERS -->
-        <div class="reveal relative pl-8 md:pl-16">
-            <div class="absolute -left-[14px] top-2 w-6 h-6 bg-neo-red border-4 border-black"></div>
-            <div class="bg-white border-4 border-black p-6 shadow-hard hover:shadow-hard-xl transition-all">
-                <div class="flex justify-between items-center mb-4 border-b pb-2">
-                    <h3 class="text-2xl font-black uppercase">PR & Outreach Lead</h3>
-                    <span class="font-mono bg-black text-white px-2 py-1">Nov 2025 – March 2026</span>
-                </div>
-                <p class="font-mono text-neo-red font-bold mb-2">@ Elite Coders (Remote)</p>
-                <ul class="list-disc list-inside font-mono text-gray-700">
-                    <li>Led community engagement and outreach initiatives</li>
-                    <li>Contributed to open-source code and documentation</li>
-                </ul>
-            </div>
-        </div>
-
-        <!-- OPEN SOURCE -->
-        <div class="reveal relative pl-8 md:pl-16">
-            <div class="absolute -left-[14px] top-2 w-6 h-6 bg-neo-blue border-4 border-black"></div>
-            <div class="bg-white border-4 border-black p-6 shadow-hard hover:shadow-hard-xl transition-all">
-                <h3 class="text-2xl font-black uppercase mb-2">Open Source Contributor</h3>
-                <span class="font-mono bg-black text-white px-2 py-1">Nov 2025 – Present</span>
-                <p class="font-mono text-neo-blue font-bold mb-2">@ Multiple Programs</p>
-                <ul class="list-disc list-inside font-mono text-gray-700">
-                    <li>Social Winter of Code (SWOC)  ✅Done</li>
-                    <li>Elite Coders (Mentee)  ✅Done</li>
-                    <li>Apertre 3.0 (Mentee)  ✅Done</li>
-                    <li>Winter of Code 5.0  ✅Done</li>
-                    <li>Open Source Connect  ✅Done</li>
-                    <li>Google Summer of Code (GSoC) 2026  💯Present</li>
-                </ul>
-            </div>
-        </div>
-
-        <!-- CAMPUS AMBASSADOR -->
-        <div class="reveal relative pl-8 md:pl-16">
-            <div class="absolute -left-[14px] top-2 w-6 h-6 bg-neo-pink border-4 border-black"></div>
-            <div class="bg-white border-4 border-black p-6 shadow-hard hover:shadow-hard-xl transition-all">
-                <h3 class="text-2xl font-black uppercase mb-2">Campus Ambassador</h3>
-                <span class="font-mono bg-black text-white px-2 py-1">Oct 25 – Present</span>
-                <p class="font-mono text-neo-pink font-bold mt-2">@ CampusCrew ✅Done</p>
-                <p class="font-mono text-neo-pink font-bold mt-2">@ Google Gemini Student Ambassador 2026 🎁Present</p>
-                <p class="font-mono text-neo-pink font-bold mt-2">@ IIT Gandhinagar ✅Done</p>    
-                <ul class="list-disc list-inside font-mono text-gray-700 mt-3 space-y-1">
-                  <li>Promoted CampusCrew programs and tech initiatives within the college community</li>
-                  <li>Organized and coordinated student engagement activities, increasing participation and awareness</li>
-                  <li>Acted as a bridge between students and the organization, sharing opportunities and updates</li>
-                  <li>Collaborated with peers to drive event registrations and community growth</li>
-                  <li>Developed communication, leadership, and networking skills through active outreach</li>
-                </ul>
-            </div>
-        </div>
-
-        <!-- ACHIEVEMENTS -->
-        <div class="reveal relative pl-8 md:pl-16">
-            <div class="absolute -left-[14px] top-2 w-6 h-6 bg-black border-4 border-black"></div>
-            <div class="bg-white border-4 border-black p-6 shadow-hard hover:shadow-hard-xl transition-all">
-                <h3 class="text-3xl font-black uppercase mb-4">Achievements & Certifications</h3>
-
-                <ul class="list-disc list-inside font-mono text-gray-700 mb-4">
-                    <li>2× GDG Hackathon Winner (2nd Place - consecutive wins)</li>
-                </ul>
-
-                <p class="font-mono font-bold mb-2">Certifications:</p>
-                <ul class="list-disc list-inside font-mono text-gray-700">
-                    <li>Generative AI – Google Cloud</li>
-                    <li>Gemini for Data Scientists – Google Cloud</li>
-                    <li>Full Stack Development</li>
-                    <li>Data Science & Analytics</li>
-                    <li>Web Dev (CSS, Bootstrap, JS, React)</li>
-                </ul>
-            </div>
-        </div>
-      </div>     
-    </section>
-    <!-- CODING STATS SECTION -->
-    <section id="coding-stats" class="py-12 bg-neo-black text-white border-y-4 border-black relative overflow-hidden">
-        <div class="absolute inset-0 opacity-20"
-            style="background-image: linear-gradient(#333 1px, transparent 1px), linear-gradient(90deg, #333 1px, transparent 1px); background-size: 40px 40px;">
-        </div>
-
-        <div class="max-w-7xl mx-auto px-4 relative z-10">
-            <!-- Compact Header -->
-            <div class="flex justify-between items-center mb-6 border-b-2 border-white pb-3">
-                <h2 class="text-4xl md:text-5xl font-black uppercase text-white tracking-tight">
-                    CODING<span class="text-neo-green">_STATS</span>
-                </h2>
-                <div class="flex items-center gap-2">
-                    <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-                    <p class="font-mono text-neo-green text-xs font-bold">LIVE</p>
-                </div>
-            </div>
-
-            <!-- Two Column Layout: GitHub | LeetCode -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:auto-rows-fr">
-                <!-- GitHub Column -->
-                <div class="reveal flex flex-col h-full">
-                    <div class="flex items-center gap-2 mb-4 border-b border-white/20 pb-2">
-                        <div class="w-8 h-8 bg-neo-green border-2 border-white flex items-center justify-center">
-                            <i class="ri-github-fill text-lg text-black"></i>
-                        </div>
-                        <h3 class="text-2xl font-black uppercase text-white">GITHUB</h3>
-                    </div>
-
-                    <!-- GitHub Block -->
-                    <div
-                        class="border-4 border-white/20 p-6 bg-black flex-1 flex flex-col shadow-[8px_8px_0_rgba(0,0,0,1)] relative group">
-                        <!-- Profile Header -->
-                        <div class="flex items-center justify-between mb-8 pb-4 border-b border-white/10">
-                            <div class="flex items-center gap-3">
-                                <i class="ri-github-fill text-3xl text-neo-green"></i>
-                                <div>
-                                    <h4 class="text-xl font-black text-white leading-tight">CodewithBikram2025</h4>
-                                    <p class="text-[10px] font-mono text-neo-green uppercase tracking-widest">Midnight
-                                        Coder</p>
-                                </div>
-                            </div>
-                            <div class="text-right">
-                                <div id="total-contributions"
-                                    class="text-2xl font-black text-neo-green tracking-tighter">--</div>
-                                <p class="text-[8px] font-mono text-gray-500 uppercase">Commits</p>
-                            </div>
-                        </div>
-
-                        <!-- GitHub Badges Container -->
-                        <div
-                            class="mb-8 border-2 border-white/20 p-4 bg-neo-black/60 relative group shadow-[4px_4px_0_rgba(51,255,87,0.1)] hover:border-neo-green transition-colors duration-500 h-auto md:h-[160px] flex flex-col">
-                            <div
-                                class="text-[9px] font-mono text-neo-green uppercase tracking-widest opacity-70 mb-3 flex items-center justify-between">
-                                <span>Trophy_Room</span>
-                                <span id="gh-badges-status" class="animate-pulse text-neo-yellow">Fetching...</span>
-                            </div>
-
-                            <div class="flex flex-col md:flex-row gap-4 flex-1">
-                                <!-- Active/Locked Badge -->
-                                <div
-                                    class="w-full md:w-1/3 flex flex-col items-center justify-center border-b-2 md:border-b-0 md:border-r-2 border-dashed border-white/10 pb-4 md:pb-0 md:pr-4">
-                                    <div class="text-[8px] font-mono text-gray-400 uppercase mb-2">Highest Rank</div>
-                                    <div id="gh-active-badge"
-                                        class="flex flex-col items-center justify-center w-full h-full min-h-[60px]">
-                                        <!-- Skeleton -->
-                                        <div
-                                            class="w-10 h-10 rounded-full border-2 border-white/20 border-t-neo-green animate-spin mb-2">
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- History Awards Scroll Area -->
-                                <div class="w-full md:w-2/3 flex flex-col relative overflow-hidden">
-                                    <div class="text-[8px] font-mono text-gray-400 uppercase mb-2">Achievements</div>
-                                    <div
-                                        class="relative w-full flex-1 overflow-hidden marquee-container group/scroller border-l border-r border-white/5">
-                                        <!-- Gradient Masks for Marquee -->
-                                        <div
-                                            class="absolute left-0 top-0 bottom-0 w-8 bg-gradient-to-r from-neo-black/90 to-transparent z-10 pointer-events-none">
-                                        </div>
-                                        <div
-                                            class="absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-neo-black/90 to-transparent z-10 pointer-events-none">
-                                        </div>
-
-                                        <div id="gh-history-badges"
-                                            class="flex gap-4 pb-2 items-center h-full absolute animate-marquee px-4">
-                                            <!-- Skeletons -->
-                                            <div
-                                                class="min-w-[70px] flex flex-col items-center animate-pulse opacity-50">
-                                                <div class="w-10 h-10 bg-white/10 rounded-full mb-2"></div>
-                                                <div class="w-8 h-2 bg-white/10 rounded"></div>
-                                            </div>
-                                            <div
-                                                class="min-w-[70px] flex flex-col items-center animate-pulse opacity-50">
-                                                <div class="w-10 h-10 bg-white/10 rounded-full mb-2"></div>
-                                                <div class="w-8 h-2 bg-white/10 rounded"></div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Simplified Stats Grid (2x2) -->
-                        <div class="grid grid-cols-2 gap-4 mb-8 uppercase">
-                            <div
-                                class="border-2 border-neo-green/30 bg-neo-black/60 p-4 relative group overflow-hidden hover:border-neo-green transition-colors shadow-[4px_4px_0_rgba(51,255,87,0.1)]">
-                                <div
-                                    class="text-[9px] font-mono text-neo-green mb-1 uppercase tracking-widest opacity-70">
-                                    Repositories</div>
-                                <div id="repos-count" class="text-white font-black text-3xl tracking-tighter">--</div>
-                            </div>
-                            <div
-                                class="border-2 border-neo-green/30 bg-neo-black/60 p-4 relative group overflow-hidden hover:border-neo-green transition-colors shadow-[4px_4px_0_rgba(51,255,87,0.1)]">
-                                <div
-                                    class="text-[9px] font-mono text-neo-green mb-1 uppercase tracking-widest opacity-70">
-                                    Followers</div>
-                                <div id="followers-count" class="text-white font-black text-3xl tracking-tighter">--
-                                </div>
-                            </div>
-                            <div
-                                class="border-2 border-neo-green/30 bg-neo-black/60 p-4 relative group overflow-hidden hover:border-neo-green transition-colors shadow-[4px_4px_0_rgba(51,255,87,0.1)]">
-                                <div
-                                    class="text-[9px] font-mono text-neo-green mb-1 uppercase tracking-widest opacity-70">
-                                    Commits</div>
-                                <div id="total-contributions-grid"
-                                    class="text-white font-black text-3xl tracking-tighter">--</div>
-                            </div>
-                            <div
-                                class="border-2 border-neo-green/30 bg-neo-black/60 p-4 relative group overflow-hidden hover:border-neo-green transition-colors shadow-[4px_4px_0_rgba(51,255,87,0.1)]">
-                                <div
-                                    class="text-[9px] font-mono text-neo-green mb-1 uppercase tracking-widest opacity-70">
-                                    Joined</div>
-                                <div id="created-at"
-                                    class="text-white font-black text-xl tracking-tighter mt-1 leading-none">--</div>
-                            </div>
-                        </div>
-
-                        <!-- Activity Graph parallel to LeetCode Heatmap -->
-                        <div class="flex-1 flex flex-col justify-center mb-8">
-                            <div
-                                class="bg-black border-2 border-neo-green/30 p-2 overflow-hidden shadow-[4px_4px_0_rgba(51,255,87,0.1)] group hover:border-neo-green transition-colors duration-500 relative">
-                                <!-- NeoBrutalist accent dot -->
-                                <div class="absolute top-1 right-1 w-1.5 h-1.5 bg-neo-green rounded-full animate-pulse">
-                                </div>
-                                <p class="text-[8px] font-mono text-neo-green/50 uppercase tracking-[0.2em] mb-1">
-                                    Matrix_Output</p>
-                                <img src="https://ghchart.rshah.org/33FF57/CodewithBikram2025" alt="GitHub Contribution Graph"
-                                    class="w-full h-auto filter brightness-110" style="image-rendering: auto;" />
-                            </div>
-                        </div>
-
-                        <!-- Command Line Footer -->
-                        <div
-                            class="mt-auto flex items-center justify-between text-neo-green p-3 border-2 border-white/10 bg-neo-black font-mono text-[11px]">
-                            <div class="flex items-center gap-2">
-                                <span class="text-white/30">$</span>
-                                <span class="text-neo-green">gh --stats</span>
-                                <span class="animate-pulse">_</span>
-                            </div>
-                            <a href="https://github.com/CodewithBikram2025" target="_blank"
-                                class="text-neo-green px-3 py-1 font-black uppercase border border-neo-green hover:bg-neo-green hover:text-black transition-all">
-                                VIEW_GH →
-                            </a>
-                        </div>
+        <div class="relative border-l-4 border-black ml-4 md:ml-10 space-y-12">
+            <!-- EDUCATION -->
+            <div class="reveal relative pl-8 md:pl-16">
+                <div class="absolute -left-[14px] top-2 w-6 h-6 bg-neo-green border-4 border-black"></div>
+                <div class="bg-white border-4 border-black p-6 shadow-hard hover:shadow-hard-xl transition-all card-3d">
+                    <h3 class="text-3xl font-black uppercase mb-4">Education</h3>
+                    <p class="font-mono font-bold text-lg">B.Tech – Computer Science & Engineering</p>
+                    <p class="font-mono">B.P. Poddar Institute of Management & Technology, Kolkata</p>
+                    <span class="font-mono text-sm bg-black text-white px-2 py-1">Dec 2024 – Dec 2028 | CGPA: 7.5</span>
+                    
+                    <div class="mt-4">
+                        <p class="font-mono font-bold">Higher Secondary (Class XII)</p>
+                        <p class="font-mono">Ghatal Vidyasagar High School</p>
+                        <span class="font-mono text-sm bg-black text-white px-2 py-1">66.60% | 2022 – 2024</span>
                     </div>
                 </div>
+            </div>
 
-                <!-- LeetCode Column -->
-                <div class="reveal flex flex-col h-full">
-                    <div class="flex items-center gap-2 mb-4 border-b border-white/20 pb-2">
-                        <div class="w-8 h-8 bg-neo-orange border-2 border-white flex items-center justify-center">
-                            <i class="ri-code-box-fill text-lg text-black"></i>
-                        </div>
-                        <h3 class="text-2xl font-black uppercase text-white">LEETCODE</h3>
+            <!-- CODEALPHA -->
+            <div class="reveal relative pl-8 md:pl-16">
+                <div class="absolute -left-[14px] top-2 w-6 h-6 bg-neo-yellow border-4 border-black"></div>
+                <div class="bg-white border-4 border-black p-6 shadow-hard hover:shadow-hard-xl transition-all card-3d">
+                    <div class="flex justify-between items-center mb-4 border-b pb-2">
+                        <h3 class="text-2xl font-black uppercase">Frontend Developer Intern</h3>
+                        <span class="font-mono bg-black text-white px-2 py-1">Jun 2025 – July 2025</span>
                     </div>
+                    <p class="font-mono text-neo-yellow font-bold mb-2">@ CodeAlpha</p>
+                    <ul class="list-disc list-inside font-mono text-gray-700">
+                        <li>Built responsive UI using React.js, HTML5, CSS3</li>
+                        <li>Reduced frontend bugs by ~30% with optimized design implementation</li>
+                        <li>Improved component reusability for faster development cycles</li>
+                    </ul>
+                </div>
+            </div>
 
-                    <!-- LeetCode Block -->
-                    <div
-                        class="border-4 border-white/20 p-6 bg-black flex-1 flex flex-col shadow-[8px_8px_0_rgba(0,0,0,1)] relative group">
-                        <!-- Profile Header -->
-                        <div class="flex items-center justify-between mb-8 pb-4 border-b border-white/10">
-                            <div class="flex items-center gap-3">
-                                <i class="ri-code-box-fill text-3xl text-neo-orange"></i>
-                                <div>
-                                    <h4 class="text-xl font-black text-white leading-tight">bikram_2028</h4>
-                                    <p class="text-[10px] font-mono text-neo-orange uppercase tracking-widest">
-                                        Problem
-                                        solver</p>
-                                </div>
-                            </div>
-                            <div class="text-right">
-                                <div class="text-2xl font-black text-neo-orange tracking-tighter">#Top</div>
-                                <p class="text-[8px] font-mono text-gray-500 uppercase">Ranking</p>
-                            </div>
-                        </div>
-
-                        <!-- LeetCode Badges Container -->
-                        <div
-                            class="mb-8 border-2 border-white/20 p-4 bg-neo-black/60 relative group shadow-[4px_4px_0_rgba(255,107,0,0.1)] hover:border-neo-orange transition-colors duration-500 h-auto md:h-[160px] flex flex-col">
-                            <div
-                                class="text-[9px] font-mono text-neo-orange uppercase tracking-widest opacity-70 mb-3 flex items-center justify-between">
-                                <span>Performance_Badges</span>
-                                <span id="lc-badges-status" class="animate-pulse text-neo-yellow">Fetching...</span>
-                            </div>
-
-                            <div class="flex flex-col md:flex-row gap-4 flex-1">
-                                <!-- Active/Locked Badge -->
-                                <div
-                                    class="w-full md:w-1/3 flex flex-col items-center justify-center border-b-2 md:border-b-0 md:border-r-2 border-dashed border-white/10 pb-4 md:pb-0 md:pr-4">
-                                    <div class="text-[8px] font-mono text-gray-400 uppercase mb-2">Active Badge</div>
-                                    <div id="lc-active-badge"
-                                        class="flex flex-col items-center justify-center w-full h-full min-h-[60px]">
-                                        <!-- Skeleton -->
-                                        <div
-                                            class="w-10 h-10 rounded-full border-2 border-white/20 border-t-neo-orange animate-spin mb-2">
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- History Awards Scroll Area -->
-                                <div class="w-full md:w-2/3 flex flex-col relative overflow-hidden">
-                                    <div class="text-[8px] font-mono text-gray-400 uppercase mb-2">History Awards</div>
-                                    <div
-                                        class="relative w-full flex-1 overflow-hidden marquee-container group/scroller border-l border-r border-white/5">
-                                        <!-- Gradient Masks for Marquee -->
-                                        <div
-                                            class="absolute left-0 top-0 bottom-0 w-8 bg-gradient-to-r from-neo-black/90 to-transparent z-10 pointer-events-none">
-                                        </div>
-                                        <div
-                                            class="absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-neo-black/90 to-transparent z-10 pointer-events-none">
-                                        </div>
-
-                                        <div id="lc-history-badges"
-                                            class="flex gap-4 pb-2 items-center h-full absolute animate-marquee px-4">
-                                            <!-- Skeletons -->
-                                            <div
-                                                class="min-w-[70px] flex flex-col items-center animate-pulse opacity-50">
-                                                <div class="w-10 h-10 bg-white/10 rounded-full mb-2"></div>
-                                                <div class="w-8 h-2 bg-white/10 rounded"></div>
-                                            </div>
-                                            <div
-                                                class="min-w-[70px] flex flex-col items-center animate-pulse opacity-50">
-                                                <div class="w-10 h-10 bg-white/10 rounded-full mb-2"></div>
-                                                <div class="w-8 h-2 bg-white/10 rounded"></div>
-                                            </div>
-                                            <div
-                                                class="min-w-[70px] flex flex-col items-center animate-pulse opacity-50">
-                                                <div class="w-10 h-10 bg-white/10 rounded-full mb-2"></div>
-                                                <div class="w-8 h-2 bg-white/10 rounded"></div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Activity Box parallel to GitHub Matrix -->
-                        <div class="flex-1 flex flex-col justify-center mb-8">
-                            <div
-                                class="border-2 border-neo-orange/30 p-2 overflow-hidden bg-black shadow-[4px_4px_0_rgba(255,107,0,0.1)] group hover:border-neo-orange transition-colors duration-500 relative">
-                                <!-- NeoBrutalist accent dot -->
-                                <div
-                                    class="absolute top-1 right-1 w-1.5 h-1.5 bg-neo-orange rounded-full animate-pulse">
-                                </div>
-                                <img src="https://leetcard.jacoblin.cool/bikram_2028?theme=dark&font=Ubuntu&ext=heatmap"
-                                    alt="LeetCode Stats" class="w-full h-auto object-contain filter contrast-125" />
-                            </div>
-                        </div>
-
-                        <!-- Command Line Footer -->
-                        <div
-                            class="mt-auto flex items-center justify-between text-neo-orange p-3 border-2 border-white/10 bg-neo-black font-mono text-[11px]">
-                            <div class="flex items-center gap-2">
-                                <span class="text-white/30">$</span>
-                                <span class="text-neo-orange">leetcode --u</span>
-                                <span class="animate-pulse">_</span>
-                            </div>
-                            <a href="https://leetcode.com/u/bikram_2028/" target="_blank"
-                                class="text-neo-orange px-3 py-1 font-black uppercase border border-neo-orange hover:bg-neo-orange hover:text-black transition-all">
-                                VIEW_LC →
-                            </a>
-                        </div>
-                    </div>
+            <!-- OPEN SOURCE -->
+            <div class="reveal relative pl-8 md:pl-16">
+                <div class="absolute -left-[14px] top-2 w-6 h-6 bg-neo-blue border-4 border-black"></div>
+                <div class="bg-white border-4 border-black p-6 shadow-hard hover:shadow-hard-xl transition-all card-3d">
+                    <h3 class="text-2xl font-black uppercase mb-2">Open Source Contributor</h3>
+                    <span class="font-mono bg-black text-white px-2 py-1">Nov 2025 – Present</span>
+                    <p class="font-mono text-neo-blue font-bold mb-2">@ Multiple Programs</p>
+                    <ul class="list-disc list-inside font-mono text-gray-700">
+                        <li>Social Winter of Code (SWOC) ✅Done</li>
+                        <li>Google Summer of Code (GSoC) 2026 💯Present</li>
+                    </ul>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="projects" class="py-24 bg-neo-yellow border-t-4 border-black px-4 overflow-hidden">
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 bg-neo-yellow border-t-4 border-black px-4 overflow-hidden relative z-10">
         <div class="max-w-7xl mx-auto">
             <h2 class="text-6xl md:text-9xl font-black mb-16 uppercase tracking-tighter text-white drop-shadow-[4px_4px_0_rgba(0,0,0,1)] text-stroke-black"
                 style="-webkit-text-stroke: 3px black;">
@@ -929,401 +473,58 @@
             </h2>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
-                <article class="reveal group bg-white border-4 border-black p-4 shadow-hard">
-                    <div
-                        class="bg-black border-2 border-black aspect-video relative overflow-hidden mb-6 group-hover:shadow-none transition-all">
-                        <img src="pic.png"
-                            alt="Wizard – AI Design-to-Code Companion by Bikramjit"
+                <article class="reveal group bg-white border-4 border-black p-4 shadow-hard card-3d">
+                    <div class="bg-black border-2 border-black aspect-video relative overflow-hidden mb-6">
+                        <img src="pic.png" alt="Wizard AI Design-to-Code Companion"
                             class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity">
                     </div>
                     <div class="flex justify-between items-start">
                         <div>
-                            <h3
-                                class="text-4xl font-black uppercase mb-2 group-hover:text-neo-red transition-colors glitch-hover">
-                                Wizard – AI Design-to-Code Companion</h3>
-                            <p class="font-mono text-sm mb-4 max-w-xs">The ultimate AI design-to-code companion.
-                                Upload your hand-drawn sketch and watch the Wizard conjure a high-fidelity website instantly.</p>
+                            <h3 class="text-4xl font-black uppercase mb-2 group-hover:text-neo-red transition-colors glitch-hover">
+                                Wizard – AI Design Companion</h3>
+                            <p class="font-mono text-sm mb-4 max-w-xs">Upload your hand-drawn sketch and watch the Wizard conjure a high-fidelity website instantly.</p>
                             <div class="flex gap-2 font-mono text-xs font-bold flex-wrap">
                                 <span class="bg-neo-black text-white px-2 py-1">React.js</span>
-                                <span class="bg-neo-black text-white px-2 py-1">CSS</span>
-                                <span class="bg-neo-black text-white px-2 py-1">JavaScrpt</span>
-                                <span class="bg-neo-black text-white px-2 py-1">TypesScript</span>
+                                <span class="bg-neo-black text-white px-2 py-1">TypeScript</span>
                                 <span class="bg-neo-black text-white px-2 py-1">Python</span>
                             </div>
                         </div>
-                        <a href="https://wizard-dtmz.onrender.com/"
+                        <a href="https://wizard-dtmz.onrender.com/" target="_blank"
                             class="w-12 h-12 border-2 border-black bg-neo-green flex items-center justify-center hover:bg-black hover:text-white transition-all cursor-hover shadow-hard-sm">
                             <i class="ri-arrow-right-up-line text-2xl"></i>
                         </a>
                     </div>
                 </article>
 
-                <article class="reveal group bg-white border-4 border-black p-4 shadow-hard mt-0 md:mt-20">
-                    <div
-                        class="bg-black border-2 border-black aspect-video relative overflow-hidden mb-6 group-hover:shadow-none transition-all">
-                        <img src="pic0.png"
-                            alt="Tattva : Smart Platform for Green Hydrogen Production by Bikramjit"
+                <article class="reveal group bg-white border-4 border-black p-4 shadow-hard mt-0 md:mt-20 card-3d">
+                    <div class="bg-black border-2 border-black aspect-video relative overflow-hidden mb-6">
+                        <img src="pic1.png" alt="3D Creative Portfolio"
                             class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity">
                     </div>
                     <div class="flex justify-between items-start">
                         <div>
-                            <h3
-                                class="text-4xl font-black uppercase mb-2 group-hover:text-neo-blue transition-colors glitch-hover">
-                                🌊 Tattva : Smart Platform for Green Hydrogen Production</h3>
-                            <p class="font-mono text-sm mb-4 max-w-xs">Tattva is an AI-powered web platform that optimizes green hydrogen
-                                production using renewable energy, real-time data, and cost-impact analytics for smarter, sustainable decisions.</p>
+                            <h3 class="text-4xl font-black uppercase mb-2 group-hover:text-neo-pink transition-colors glitch-hover">
+                                Creative 3D Portfolio</h3>
+                            <p class="font-mono text-sm mb-4 max-w-xs">A visually stunning frontend showcase built with WebGL, GSAP, and Three.js 3D interactions.</p>
                             <div class="flex gap-2 font-mono text-xs font-bold flex-wrap">
-                                <span class="bg-neo-black text-white px-2 py-1">HTML</span>
-                                <span class="bg-neo-black text-white px-2 py-1">TailwindCSS</span>
-                                <span class="bg-neo-black text-white px-2 py-1">Node.js</span>
-                                <span class="bg-neo-black text-white px-2 py-1">Python</span>
-                                <span class="bg-neo-black text-white px-2 py-1">Firebase</span>
-                            </div>
-                        </div>
-                        <a href="https://tattva-f5ws.onrender.com/"
-                            class="w-12 h-12 border-2 border-black bg-neo-green flex items-center justify-center hover:bg-black hover:text-white transition-all cursor-hover shadow-hard-sm">
-                            <i class="ri-arrow-right-up-line text-2xl"></i>
-                        </a>
-                    </div>
-                </article>
-
-                <article class="reveal group bg-white border-4 border-black p-4 shadow-hard">
-                    <div
-                        class="bg-black border-2 border-black aspect-video relative overflow-hidden mb-6 group-hover:shadow-none transition-all">
-                        <img src="pic1.png"
-                            alt="Creative Portfolio - High-end WebGL and GSAP developer showcase by Bikramjit"
-                            class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity">
-                    </div>
-                    <div class="flex justify-between items-start">
-                        <div>
-                            <h3
-                                class="text-4xl font-black uppercase mb-2 group-hover:text-neo-pink transition-colors glitch-hover">
-                                My Creative Portfolio</h3>
-                            <p class="font-mono text-sm mb-4 max-w-xs">A visually stunning frontend showcase built with
-                                Astro, WebGL, and GSAP for fluid animations and 3D interactions.</p>
-                            <div class="flex gap-2 font-mono text-xs font-bold flex-wrap">
-                                <span class="bg-neo-black text-white px-2 py-1">HTML</span>
-                                <span class="bg-neo-black text-white px-2 py-1">Astro</span>
+                                <span class="bg-neo-black text-white px-2 py-1">Three.js</span>
                                 <span class="bg-neo-black text-white px-2 py-1">WebGL</span>
                                 <span class="bg-neo-black text-white px-2 py-1">GSAP</span>
-                                <span class="bg-neo-black text-white px-2 py-1">Three.js</span>
                             </div>
                         </div>
-                        <a href="https://bikramjit-portfolio.vercel.app/"
+                        <a href="https://bikramjit-portfolio.vercel.app/" target="_blank"
                             class="w-12 h-12 border-2 border-black bg-neo-green flex items-center justify-center hover:bg-black hover:text-white transition-all cursor-hover shadow-hard-sm">
                             <i class="ri-arrow-right-up-line text-2xl"></i>
                         </a>
                     </div>
                 </article>
-
-                <article class="reveal group bg-white border-4 border-black p-4 shadow-hard mt-0 md:mt-20">
-                    <div
-                        class="bg-black border-2 border-black aspect-video relative overflow-hidden mb-6 group-hover:shadow-none transition-all">
-                        <img src="pic2.png"
-                            alt=" BharatPower is a real-time energy intelligence platform for India’s electricity market website by Bikramjit"
-                            class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity">
-                    </div>
-                    <div class="flex justify-between items-start">
-                        <div>
-                            <h3
-                                class="text-4xl font-black uppercase mb-2 group-hover:text-neo-green transition-colors glitch-hover">
-                                BHARATPOWER.IO</h3>
-                            <p class="font-mono text-sm mb-4 max-w-xs"> BharatPower is a real-time energy intelligence platform for India’s electricity market, 
-                                making complex data on pricing, grid health, and utility performance transparent, accessible, and easy to understand.</p>
-                            <div class="flex gap-2 font-mono text-xs font-bold flex-wrap">
-                                <span class="bg-neo-black text-white px-2 py-1">React.js</span>
-                                <span class="bg-neo-black text-white px-2 py-1">Next.js</span>
-                                <span class="bg-neo-black text-white px-2 py-1">HTML</span>
-                                <span class="bg-neo-black text-white px-2 py-1">Flask-3</span>
-                                <span class="bg-neo-black text-white px-2 py-1">Python</span>
-                                <span class="bg-neo-black text-white px-2 py-1">JavaScript</span>
-                            </div>
-                        </div>
-                        <a href="https://bharatpower.netlify.app/"
-                            class="w-12 h-12 border-2 border-black bg-neo-green flex items-center justify-center hover:bg-black hover:text-white transition-all cursor-hover shadow-hard-sm">
-                            <i class="ri-arrow-right-up-line text-2xl"></i>
-                        </a>
-                    </div>
-                </article>
-
-                <article class="reveal group bg-white border-4 border-black p-4 shadow-hard">
-                    <div
-                        class="bg-black border-2 border-black aspect-video relative overflow-hidden mb-6 group-hover:shadow-none transition-all">
-                        <img src="pic3.png"
-                            alt="Tony AI – An intelligent daily assistant for managing tasks, schedules, and reminders. Built by Bikramjit."
-                            class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity">
-                    </div>
-                    <div class="flex justify-between items-start">
-                        <div>
-                            <h3
-                                class="text-4xl font-black uppercase mb-2 group-hover:text-neo-pink transition-colors glitch-hover">
-                                Tony Ai Assistant</h3>
-                            <p class="font-mono text-sm mb-4 max-w-xs">Tony Ai is a your intelligent companion for everyday tasks.
-                                Effortlessly manage schedules and set reminders.</p>
-                            <div class="flex gap-2 font-mono text-xs font-bold flex-wrap">
-                                <span class="bg-neo-black text-white px-2 py-1">HTML</span>
-                                <span class="bg-neo-black text-white px-2 py-1">CSS</span>
-                                <span class="bg-neo-black text-white px-2 py-1">JavaScript</span>
-                            </div>
-                        </div>
-                        <a href="https://codewithbikram2025.github.io/Tony-Ai-Virtual-Assistant/"
-                            class="w-12 h-12 border-2 border-black bg-neo-green flex items-center justify-center hover:bg-black hover:text-white transition-all cursor-hover shadow-hard-sm">
-                            <i class="ri-arrow-right-up-line text-2xl"></i>
-                        </a>
-                    </div>
-                </article>
-
-                <article class="reveal group bg-white border-4 border-black p-4 shadow-hard mt-0 md:mt-20">
-                    <div
-                        class="bg-black border-2 border-black aspect-video relative overflow-hidden mb-6 group-hover:shadow-none transition-all">
-                        <img src="pic4.png"
-                            alt="HACKER'S TODO LIST – A minimalist, command-line–style task manager for hackers and coders by Bikramjit"
-                            class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity">
-                    </div>
-                    <div class="flex justify-between items-start">
-                        <div>
-                            <h3
-                                class="text-4xl font-black uppercase mb-2 group-hover:text-neo-orange transition-colors glitch-hover">
-                                HACKER'S TODO LIST</h3>
-                            <p class="font-mono text-sm mb-4 max-w-xs">HACKER'S TODO LIST – A minimalist, command-line–style
-                                task manager for hackers and coders.</p>
-                            <div class="flex gap-2 font-mono text-xs font-bold flex-wrap">
-                                <span class="bg-neo-black text-white px-2 py-1">HTML</span>
-                                <span class="bg-neo-black text-white px-2 py-1">Tailwind CSS</span>
-                                <span class="bg-neo-black text-white px-2 py-1">JavaScript</span>
-                            </div>
-                        </div>
-                        <a href="https://hacker-s-todo-list.vercel.app/"
-                            class="w-12 h-12 border-2 border-black bg-neo-green flex items-center justify-center hover:bg-black hover:text-white transition-all cursor-hover shadow-hard-sm">
-                            <i class="ri-arrow-right-up-line text-2xl"></i>
-                        </a>
-                    </div>
-                </article>
-                <!-- End Projects -->
-            </div>
-
-            <div class="text-center mt-24">
-                <a href="https://github.com/CodewithBikram2025?tab=repositories"
-                    class="inline-block bg-neo-black text-white px-12 py-5 font-bold font-mono text-xl hover:bg-neo-white hover:text-black border-4 border-black transition-all shadow-hard hover:shadow-none cursor-hover">
-                    VIEW ALL REPOS ON GITHUB
-                </a>
             </div>
         </div>
     </section>
 
-    <section id="reports" class="py-24 bg-neo-black border-t-4 border-black overflow-hidden relative">
-        <div class="max-w-7xl mx-auto px-4">
-            <div
-                class="flex items-center gap-2 mb-16 bg-white/5 border-2 border-white/10 p-4 inline-flex shadow-hard shadow-neo-blue/20">
-                <div class="flex gap-2">
-                    <div class="h-3 w-3 bg-red-500 rounded-full border border-black"></div>
-                    <div class="h-3 w-3 bg-yellow-500 rounded-full border border-black"></div>
-                    <div class="h-3 w-3 bg-green-500 rounded-full border border-black"></div>
-                </div>
-                <h2 class="font-mono text-white text-xl font-bold ml-4 tracking-tighter">USER_REPORTS.txt</h2>
-                <div class="ml-8 px-2 bg-neo-blue text-black text-[10px] font-black uppercase">LIVE_FEED</div>
-            </div>
-        </div>
-
-        <div class="marquee-container group cursor-hover">
-            <div class="marquee-content flex gap-8 py-12 px-4 select-none">
-                <!-- Original Set -->
-                <div
-                    class="flex-shrink-0 w-[450px] bg-neo-black border-4 border-white/10 p-8 shadow-hard hover:border-neo-green/50 hover:-translate-y-2 transition-all duration-500 relative group/card overflow-hidden text-left whitespace-normal">
-                    <div class="absolute top-0 left-0 w-full h-1 bg-neo-green"></div>
-                    <div class="absolute -top-4 -right-4 w-12 h-12 bg-white/5 rotate-45"></div>
-                    <div class="flex justify-between items-start mb-6">
-                        <div class="font-mono text-neo-green text-xs font-bold tracking-widest uppercase">REPORT_001.log
-                        </div>
-                        <div class="text-[10px] font-mono text-gray-500">2025.txt</div>
-                    </div>
-                    <div class="font-mono text-gray-400 text-[10px] mb-2 uppercase tracking-tight">FROM: Student @ B P Poddar Instute Of Management
-                        & Technology</div>
-                    <p class="font-bold text-xl leading-snug mb-6 text-white/90">"Bikramjit Proved no matter how pressure or
-                        less time is he makes projects complete outstandingly"</p>
-                    <div class="flex text-neo-green/60 gap-1 text-lg">
-                        <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
-                            class="ri-star-fill"></i><i class="ri-star-fill"></i>
-                    </div>
-                </div>
-
-                <div
-                    class="flex-shrink-0 w-[450px] bg-neo-black border-4 border-white/10 p-8 shadow-hard hover:border-neo-blue/50 hover:-translate-y-2 transition-all duration-500 relative group/card overflow-hidden text-left whitespace-normal">
-                    <div class="absolute top-0 left-0 w-full h-1 bg-neo-blue"></div>
-                    <div class="absolute -top-4 -right-4 w-12 h-12 bg-white/5 rotate-45"></div>
-                    <div class="flex justify-between items-start mb-6">
-                        <div class="font-mono text-neo-blue text-xs font-bold tracking-widest uppercase">REPORT_002.log
-                        </div>
-                        <div class="text-[10px] font-mono text-gray-500">2025.txt</div>
-                    </div>
-                    <div class="font-mono text-gray-400 text-[10px] mb-2 uppercase tracking-tight">FROM: CEO @ Alpha
-                        Consultancy</div>
-                    <p class="font-bold text-xl leading-snug mb-6 text-white/90">"Fast, reliable, and actually has good
-                        taste in design. A rare combination."</p>
-                    <div class="flex text-neo-blue/60 gap-1 text-lg">
-                        <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
-                            class="ri-star-fill"></i><i class="ri-star-fill"></i>
-                    </div>
-                </div>
-
-                <div
-                    class="flex-shrink-0 w-[450px] bg-neo-black border-4 border-white/10 p-8 shadow-hard hover:border-neo-pink/50 hover:-translate-y-2 transition-all duration-500 relative group/card overflow-hidden text-left whitespace-normal">
-                    <div class="absolute top-0 left-0 w-full h-1 bg-neo-pink"></div>
-                    <div class="absolute -top-4 -right-4 w-12 h-12 bg-white/5 rotate-45"></div>
-                    <div class="flex justify-between items-start mb-6">
-                        <div class="font-mono text-neo-pink text-xs font-bold tracking-widest uppercase">REPORT_003.log
-                        </div>
-                        <div class="text-[10px] font-mono text-gray-500">2025.txt</div>
-                    </div>
-                    <div class="font-mono text-gray-400 text-[10px] mb-2 uppercase tracking-tight">FROM: Student @ L J
-                        University</div>
-                    <p class="font-bold text-xl leading-snug mb-6 text-white/90">"Cleanest code I've seen in years. He
-                        knows how to handle complex state management."</p>
-                    <div class="flex text-neo-pink/60 gap-1 text-lg">
-                        <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
-                            class="ri-star-fill"></i><i class="ri-star-fill"></i>
-                    </div>
-                </div>
-
-                <div
-                    class="flex-shrink-0 w-[450px] bg-neo-black border-4 border-white/10 p-8 shadow-hard hover:border-neo-purple/50 hover:-translate-y-2 transition-all duration-500 relative group/card overflow-hidden text-left whitespace-normal">
-                    <div class="absolute top-0 left-0 w-full h-1 bg-neo-purple"></div>
-                    <div class="absolute -top-4 -right-4 w-12 h-12 bg-white/5 rotate-45"></div>
-                    <div class="flex justify-between items-start mb-6">
-                        <div class="font-mono text-neo-purple text-xs font-bold tracking-widest uppercase">
-                            REPORT_004.log</div>
-                        <div class="text-[10px] font-mono text-gray-500">2025.txt</div>
-                    </div>
-                    <div class="font-mono text-gray-400 text-[10px] mb-2 uppercase tracking-tight">FROM: Dev @
-                        CreativeChaos</div>
-                    <p class="font-bold text-xl leading-snug mb-6 text-white/90">"Creative designing idea and provided a
-                        Unique UI experience."</p>
-                    <div class="flex text-neo-purple/60 gap-1 text-lg">
-                        <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
-                            class="ri-star-fill"></i><i class="ri-star-fill"></i>
-                    </div>
-                </div>
-
-                <div
-                    class="flex-shrink-0 w-[450px] bg-neo-black border-4 border-white/10 p-8 shadow-hard hover:border-neo-orange/50 hover:-translate-y-2 transition-all duration-500 relative group/card overflow-hidden text-left whitespace-normal">
-                    <div class="absolute top-0 left-0 w-full h-1 bg-neo-orange"></div>
-                    <div class="absolute -top-4 -right-4 w-12 h-12 bg-white/5 rotate-45"></div>
-                    <div class="flex justify-between items-start mb-6">
-                        <div class="font-mono text-neo-orange text-xs font-bold tracking-widest uppercase">
-                            REPORT_005.log</div>
-                        <div class="text-[10px] font-mono text-gray-500">2026.txt</div>
-                    </div>
-                    <div class="font-mono text-gray-400 text-[10px] mb-2 uppercase tracking-tight">FROM: UX Designer @
-                        TechFlow</div>
-                    <p class="font-bold text-xl leading-snug mb-6 text-white/90">"Highly intuitive UX. Delivered exactly
-                        what we needed before we even knew we needed it."</p>
-                    <div class="flex text-neo-orange/60 gap-1 text-lg">
-                        <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
-                            class="ri-star-fill"></i><i class="ri-star-fill"></i>
-                    </div>
-                </div>
-
-                <!-- Duplicate Set for Loop -->
-                <div
-                    class="flex-shrink-0 w-[450px] bg-neo-black border-4 border-white/10 p-8 shadow-hard hover:border-neo-green/50 hover:-translate-y-2 transition-all duration-500 relative group/card overflow-hidden text-left whitespace-normal">
-                    <div class="absolute top-0 left-0 w-full h-1 bg-neo-green"></div>
-                    <div class="absolute -top-4 -right-4 w-12 h-12 bg-white/5 rotate-45"></div>
-                    <div class="flex justify-between items-start mb-6">
-                        <div class="font-mono text-neo-green text-xs font-bold tracking-widest uppercase">REPORT_001.log
-                        </div>
-                        <div class="text-[10px] font-mono text-gray-500">2026.txt</div>
-                    </div>
-                    <div class="font-mono text-gray-400 text-[10px] mb-2 uppercase tracking-tight">FROM: Student @ L J
-                        University</div>
-                    <p class="font-bold text-xl leading-snug mb-6 text-white/90">"Bikramjit didn't just build a website, he
-                        built a war machine. Our conversions tripled in a week."</p>
-                    <div class="flex text-neo-green/60 gap-1 text-lg">
-                        <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
-                            class="ri-star-fill"></i><i class="ri-star-fill"></i>
-                    </div>
-                </div>
-
-                <div
-                    class="flex-shrink-0 w-[450px] bg-neo-black border-4 border-white/10 p-8 shadow-hard hover:border-neo-blue/50 hover:-translate-y-2 transition-all duration-500 relative group/card overflow-hidden text-left whitespace-normal">
-                    <div class="absolute top-0 left-0 w-full h-1 bg-neo-blue"></div>
-                    <div class="absolute -top-4 -right-4 w-12 h-12 bg-white/5 rotate-45"></div>
-                    <div class="flex justify-between items-start mb-6">
-                        <div class="font-mono text-neo-blue text-xs font-bold tracking-widest uppercase">REPORT_002.log
-                        </div>
-                        <div class="text-[10px] font-mono text-gray-500">2026.txt</div>
-                    </div>
-                    <div class="font-mono text-gray-400 text-[10px] mb-2 uppercase tracking-tight">FROM: CEO @ Alpha
-                        Consultancy</div>
-                    <p class="font-bold text-xl leading-snug mb-6 text-white/90">"Fast, reliable, and actually has good
-                        taste in design. A rare combination."</p>
-                    <div class="flex text-neo-blue/60 gap-1 text-lg">
-                        <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
-                            class="ri-star-fill"></i><i class="ri-star-fill"></i>
-                    </div>
-                </div>
-
-                <div
-                    class="flex-shrink-0 w-[450px] bg-neo-black border-4 border-white/10 p-8 shadow-hard hover:border-neo-pink/50 hover:-translate-y-2 transition-all duration-500 relative group/card overflow-hidden text-left whitespace-normal">
-                    <div class="absolute top-0 left-0 w-full h-1 bg-neo-pink"></div>
-                    <div class="absolute -top-4 -right-4 w-12 h-12 bg-white/5 rotate-45"></div>
-                    <div class="flex justify-between items-start mb-6">
-                        <div class="font-mono text-neo-pink text-xs font-bold tracking-widest uppercase">REPORT_003.log
-                        </div>
-                        <div class="text-[10px] font-mono text-gray-500">2026.txt</div>
-                    </div>
-                    <div class="font-mono text-gray-400 text-[10px] mb-2 uppercase tracking-tight">FROM: Student @ B.P Poddar Institute Of Management 
-                        & Technology</div>
-                    <p class="font-bold text-xl leading-snug mb-6 text-white/90">"Cleanest code I've seen in years. He
-                        knows how to handle complex state management."</p>
-                    <div class="flex text-neo-pink/60 gap-1 text-lg">
-                        <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
-                            class="ri-star-fill"></i><i class="ri-star-fill"></i>
-                    </div>
-                </div>
-
-                <div
-                    class="flex-shrink-0 w-[450px] bg-neo-black border-4 border-white/10 p-8 shadow-hard hover:border-neo-purple/50 hover:-translate-y-2 transition-all duration-500 relative group/card overflow-hidden text-left whitespace-normal">
-                    <div class="absolute top-0 left-0 w-full h-1 bg-neo-purple"></div>
-                    <div class="absolute -top-4 -right-4 w-12 h-12 bg-white/5 rotate-45"></div>
-                    <div class="flex justify-between items-start mb-6">
-                        <div class="font-mono text-neo-purple text-xs font-bold tracking-widest uppercase">
-                            REPORT_004.log</div>
-                        <div class="text-[10px] font-mono text-gray-500">2025.txt</div>
-                    </div>
-                    <div class="font-mono text-gray-400 text-[10px] mb-2 uppercase tracking-tight">FROM: Dev @
-                        CreativeChaos</div>
-                    <p class="font-bold text-xl leading-snug mb-6 text-white/90">"The attention to detail in the
-                        NeoBrutalist implementation is flawless. A master of his craft."</p>
-                    <div class="flex text-neo-purple/60 gap-1 text-lg">
-                        <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
-                            class="ri-star-fill"></i><i class="ri-star-fill"></i>
-                    </div>
-                </div>
-
-                <div
-                    class="flex-shrink-0 w-[450px] bg-neo-black border-4 border-white/10 p-8 shadow-hard hover:border-neo-orange/50 hover:-translate-y-2 transition-all duration-500 relative group/card overflow-hidden text-left whitespace-normal">
-                    <div class="absolute top-0 left-0 w-full h-1 bg-neo-orange"></div>
-                    <div class="absolute -top-4 -right-4 w-12 h-12 bg-white/5 rotate-45"></div>
-                    <div class="flex justify-between items-start mb-6">
-                        <div class="font-mono text-neo-orange text-xs font-bold tracking-widest uppercase">
-                            REPORT_005.log</div>
-                        <div class="text-[10px] font-mono text-gray-500">2025.txt</div>
-                    </div>
-                    <div class="font-mono text-gray-400 text-[10px] mb-2 uppercase tracking-tight">FROM: UX Designer @
-                        TechFlow</div>
-                    <p class="font-bold text-xl leading-snug mb-6 text-white/90">"Highly intuitive UX. Delivered exactly
-                        what we needed before we even knew we needed it."</p>
-                    <div class="flex text-neo-orange/60 gap-1 text-lg">
-                        <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
-                            class="ri-star-fill"></i><i class="ri-star-fill"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="contact" class="py-24 px-4 max-w-5xl mx-auto">
-        <div class="bg-white border-4 border-black shadow-hard-xl p-8 md:p-12 relative reveal mt-12">
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 px-4 max-w-5xl mx-auto relative z-10">
+        <div class="bg-white border-4 border-black shadow-hard-xl p-8 md:p-12 relative reveal mt-12 card-3d">
             <div
                 class="absolute -top-10 -left-6 bg-neo-yellow border-4 border-black px-6 py-2 shadow-hard rotate-[-5deg]">
                 <span class="font-black text-2xl">START A PROJECT</span>
@@ -1333,46 +534,38 @@
                 <div>
                     <h2 class="text-6xl font-black uppercase mb-6 leading-[0.85]">Let's<br>Talk<br>Code.</h2>
                     <p class="font-mono text-lg mb-8 text-gray-600">
-                        I am currently available for College Student and open to part-time opportunities.
+                        I am currently available for projects and open to exciting opportunities.
                     </p>
                     <div class="space-y-4">
                         <div class="flex items-center gap-4">
-                            <div
-                                class="w-12 h-12 bg-neo-black text-white flex items-center justify-center border-2 border-black">
+                            <div class="w-12 h-12 bg-neo-black text-white flex items-center justify-center border-2 border-black">
                                 <i class="ri-mail-line text-xl"></i>
                             </div>
                             <a href="mailto:pakhirab613@gmail.com"
                                 class="text-xl font-bold hover:bg-neo-blue cursor-hover">pakhirab613@gmail.com</a>
                         </div>
-                        <div class="flex items-center gap-4">
-                            <div
-                                class="w-12 h-12 bg-neo-black text-white flex items-center justify-center border-2 border-black">
-                                <i class="ri-map-pin-line text-xl"></i>
-                            </div>
-                            <span class="text-xl font-bold">Remote / Earth</span>
-                        </div>
                     </div>
                 </div>
 
                 <form id="contact-form" class="space-y-6 bg-gray-50 p-6 border-2 border-black"
-                    onsubmit="event.preventDefault(); this.innerHTML='<div class=\'py-20 text-center\'><i class=\'ri-checkbox-circle-fill text-6xl text-neo-green mb-4 block\'></i><h3 class=\'text-2xl font-black uppercase\'>Transmission Received</h3><p class=\'font-mono text-sm mt-2\'>System response initialized. I will reach out shortly.</p></div>'">
+                    onsubmit="event.preventDefault(); this.innerHTML='<div class=\'py-20 text-center\'><i class=\'ri-checkbox-circle-fill text-6xl text-neo-green mb-4 block\'></i><h3 class=\'text-2xl font-black uppercase\'>Transmission Received</h3><p class=\'font-mono text-sm mt-2\'>I will reach out shortly.</p></div>'">
                     <div class="flex flex-col">
                         <label class="font-mono font-bold mb-1 uppercase text-xs">Identity</label>
                         <input type="text" placeholder="NAME / COMPANY"
-                            class="bg-white border-2 border-black p-3 font-bold focus:outline-none focus:bg-neo-yellow focus:shadow-hard-sm transition-all cursor-hover">
+                            class="bg-white border-2 border-black p-3 font-bold focus:outline-none focus:bg-neo-yellow transition-all cursor-hover">
                     </div>
                     <div class="flex flex-col">
                         <label class="font-mono font-bold mb-1 uppercase text-xs">Coordinates</label>
                         <input type="email" placeholder="EMAIL ADDRESS"
-                            class="bg-white border-2 border-black p-3 font-bold focus:outline-none focus:bg-neo-yellow focus:shadow-hard-sm transition-all cursor-hover">
+                            class="bg-white border-2 border-black p-3 font-bold focus:outline-none focus:bg-neo-yellow transition-all cursor-hover">
                     </div>
                     <div class="flex flex-col">
                         <label class="font-mono font-bold mb-1 uppercase text-xs">Transmission</label>
                         <textarea rows="4" placeholder="PROJECT DETAILS..."
-                            class="bg-white border-2 border-black p-3 font-bold focus:outline-none focus:bg-neo-yellow focus:shadow-hard-sm transition-all resize-none cursor-hover"></textarea>
+                            class="bg-white border-2 border-black p-3 font-bold focus:outline-none focus:bg-neo-yellow transition-all resize-none cursor-hover"></textarea>
                     </div>
                     <button type="submit"
-                        class="w-full bg-neo-blue text-white font-black text-xl py-4 border-2 border-black shadow-hard neo-button hover:bg-neo-black hover:translate-y-1 hover:shadow-none transition-all cursor-hover">
+                        class="w-full bg-neo-blue text-white font-black text-xl py-4 border-2 border-black shadow-hard hover:bg-neo-black transition-all cursor-hover">
                         TRANSMIT DATA
                     </button>
                 </form>
@@ -1380,62 +573,33 @@
         </div>
     </section>
 
-    <footer class="bg-black text-white py-16 px-4 border-t-8 border-neo-green font-mono relative overflow-hidden">
+    <!-- Footer -->
+    <footer class="bg-black text-white py-16 px-4 border-t-8 border-neo-green font-mono relative overflow-hidden z-10">
         <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 relative z-10">
             <div class="col-span-1 md:col-span-2">
                 <h2 class="text-4xl font-black mb-6">BIKRAMJIT.</h2>
                 <p class="text-gray-400 max-w-sm">
-                    Designing for the future with the raw aesthetics of the past. No cookies, no trackers, just code.
+                    Designing for the future with 3D elements and raw NeoBrutalist aesthetics.
                 </p>
-            </div>
-
-            <div>
-                <h3 class="font-bold text-neo-green mb-4 border-b border-gray-700 pb-2">SITEMAP</h3>
-                <ul class="space-y-2 text-gray-400">
-                    <li><a href="#"
-                            class="hover:text-white hover:underline decoration-neo-pink decoration-2 cursor-hover">Home</a>
-                    </li>
-                    <li><a href="#projects"
-                            class="hover:text-white hover:underline decoration-neo-pink decoration-2 cursor-hover">Works</a>
-                    </li>
-                    <li><a href="#about"
-                            class="hover:text-white hover:underline decoration-neo-pink decoration-2 cursor-hover">About</a>
-                    </li>
-                    <li><a href="#contact"
-                            class="hover:text-white hover:underline decoration-neo-pink decoration-2 cursor-hover">Contact</a>
-                    </li>
-                </ul>
             </div>
 
             <div>
                 <h3 class="font-bold text-neo-green mb-4 border-b border-gray-700 pb-2">SOCIALS</h3>
                 <div class="flex gap-4">
-                    <a href="https://x.com/Bikramjit2028?"
-                        class="text-2xl hover:text-neo-blue transition-colors cursor-hover"><i
-                            class="ri-twitter-fill"></i></a>
-                    <a href="https://instagram.com/bikram_20_28"
-                        class="text-2xl hover:text-neo-pink transition-colors cursor-hover"><i
-                            class="ri-instagram-fill"></i></a>
-                    <a href="https://github.com/CodewithBikram2025"
-                        class="text-2xl hover:text-neo-yellow transition-colors cursor-hover"><i
-                            class="ri-github-fill"></i></a>
-                    <a href="https://www.linkedin.com/in/bikramjit-pakhira-435b7633b"
-                        class="text-2xl hover:text-neo-purple transition-colors cursor-hover"><i
-                            class="ri-linkedin-fill"></i></a>
+                    <a href="https://github.com/CodewithBikram2025" target="_blank"
+                        class="text-2xl hover:text-neo-yellow transition-colors cursor-hover"><i class="ri-github-fill"></i></a>
+                    <a href="https://www.linkedin.com/in/bikramjit-pakhira-435b7633b" target="_blank"
+                        class="text-2xl hover:text-neo-purple transition-colors cursor-hover"><i class="ri-linkedin-fill"></i></a>
                 </div>
             </div>
         </div>
 
         <div class="text-center mt-16 pt-8 border-t border-gray-800 text-gray-500 text-sm">
-            <p>© 2026 BIKRAMJIT.exe // SYSTEM_END</p>
-        </div>
-
-        <div
-            class="absolute bottom-0 left-0 w-full text-[20vw] font-black text-white opacity-[0.03] leading-none select-none pointer-events-none text-center">
-            BRUTAL
+            <p>© 2026 BIKRAMJIT.exe // 3D_MATRIX_END</p>
         </div>
     </footer>
 
+    <!-- Interactive Scripts -->
     <script>
         // Custom Cursor Logic
         const cursor = document.getElementById('cursor');
@@ -1447,12 +611,11 @@
             cursor.style.transform = `translate(-50%, -50%)`;
         });
 
-        // Add hover effect to cursor
         hoverElements.forEach(el => {
             el.addEventListener('mouseenter', () => {
-                cursor.style.width = '60px';
-                cursor.style.height = '60px';
-                cursor.style.backgroundColor = '#FBFF48'; // Neo Yellow
+                cursor.style.width = '50px';
+                cursor.style.height = '50px';
+                cursor.style.backgroundColor = '#FBFF48';
                 cursor.style.mixBlendMode = 'normal';
                 cursor.style.border = '2px solid black';
             });
@@ -1465,233 +628,15 @@
             });
         });
 
-        // GitHub API Integration
-        async function fetchGitHubStats() {
-            try {
-                const response = await fetch('https://api.github.com/users/arham43-ops', {
-                    headers: {
-                        'Accept': 'application/vnd.github.v3+json'
-                    }
-                });
+        // Scroll Progress
+        window.onscroll = function () {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progressBar").style.width = scrolled + "%";
+        };
 
-                if (!response.ok) {
-                    throw new Error(`HTTP error! status: ${response.status}`);
-                }
-
-                const data = await response.json();
-
-                // Update stats (only existing elements)
-                document.getElementById('repos-count').textContent = data.public_repos || '0';
-                document.getElementById('followers-count').textContent = data.followers || '0';
-
-                // Format creation date
-                if (data.created_at) {
-                    const date = new Date(data.created_at);
-                    const formattedDate = date.toLocaleDateString('en-US', {
-                        year: 'numeric',
-                        month: 'short'
-                    });
-                    document.getElementById('created-at').textContent = formattedDate;
-                }
-
-                // Update contribution count (approximation) - only if element exists
-                const contribHeader = document.getElementById('total-contributions');
-                const contribGrid = document.getElementById('total-contributions-grid');
-                const contribValue = `${(data.public_repos * 20) + (data.followers * 5)}+`;
-
-                if (contribHeader) contribHeader.textContent = contribValue;
-                if (contribGrid) contribGrid.textContent = contribValue;
-
-            } catch (error) {
-                console.error('Error fetching GitHub stats:', error);
-                // Set fallback values for existing elements only
-                document.getElementById('repos-count').textContent = 'ERR';
-                document.getElementById('followers-count').textContent = 'ERR';
-                document.getElementById('created-at').textContent = 'N/A';
-                const contribElement = document.getElementById('total-contributions');
-                if (contribElement) {
-                    contribElement.textContent = 'API Error';
-                }
-            }
-        }
-
-        // Fetch GitHub Badges dynamically
-        async function fetchGitHubBadges() {
-            try {
-                const username = 'arham43-ops';
-                const response = await fetch(`https://api.github.com/users/${username}`);
-                if (!response.ok) throw new Error('GH API Error');
-                const data = await response.json();
-
-                const statusEl = document.getElementById('gh-badges-status');
-                const activeContainer = document.getElementById('gh-active-badge');
-                const historyContainer = document.getElementById('gh-history-badges');
-
-                if (statusEl) {
-                    statusEl.textContent = 'Loaded';
-                    statusEl.classList.remove('animate-pulse', 'text-neo-yellow');
-                    statusEl.classList.add('text-neo-green');
-                }
-
-                // Simulate "Highest Rank" based on follower/repo logic
-                if (activeContainer) {
-                    let rankTitle = 'Open Sourcer';
-                    let iconClass = 'ri-git-repository-fill';
-                    if (data.followers > 20) {
-                        rankTitle = 'Star Developer';
-                        iconClass = 'ri-star-smile-fill';
-                    }
-
-                    activeContainer.innerHTML = `
-                        <div class="relative w-12 h-12 mb-2 group-hover:scale-110 transition-transform">
-                            <div class="w-full h-full rounded-full border-2 border-neo-green flex items-center justify-center bg-neo-green/10">
-                                <i class="${iconClass} text-neo-green text-2xl drop-shadow-[0_0_8px_rgba(51,255,87,0.5)]"></i>
-                            </div>
-                        </div>
-                        <span class="text-[10px] font-mono text-white text-center leading-tight max-w-[90px] truncate" title="${rankTitle}">${rankTitle}</span>
-                    `;
-                }
-
-                // Simulate "History Awards" 
-                if (historyContainer) {
-                    const awards = [];
-                    if (data.public_repos >= 10) awards.push({ name: "10+ Repos", icon: "ri-folder-open-fill" });
-                    if (data.public_repos >= 50) awards.push({ name: "50+ Repos", icon: "ri-folder-add-fill" });
-                    if (data.followers > 10) awards.push({ name: "Popular", icon: "ri-user-heart-fill" });
-
-                    // Fallback if no awards
-                    if (awards.length === 0) awards.push({ name: "Contributor", icon: "ri-medal-line" });
-
-                    // Duplicate the awards array items to create a seamless infinite scroll loop
-                    const repeatedAwards = [...awards, ...awards, ...awards, ...awards];
-
-                    historyContainer.innerHTML = repeatedAwards.map(badge => `
-                        <div class="min-w-[70px] flex flex-col items-center group/badge">
-                            <div class="w-10 h-10 mb-2 relative group-hover/badge:-translate-y-1 transition-transform flex items-center justify-center border-2 border-white/20 rounded-full bg-white/5 shadow-[2px_2px_0_rgba(51,255,87,0.3)] hover:border-neo-green hover:shadow-[4px_4px_0_rgba(51,255,87,1)] cursor-pointer">
-                                <i class="${badge.icon} text-neo-green text-xl drop-shadow-[2px_2px_0_rgba(0,0,0,1)]"></i>
-                            </div>
-                            <span class="text-[9px] font-mono text-gray-300 font-bold text-center w-full truncate px-1" title="${badge.name}">${badge.name}</span>
-                        </div>
-                    `).join('');
-                }
-            } catch (error) {
-                console.error('Error fetching GH badges:', error);
-                const statusEl = document.getElementById('gh-badges-status');
-                if (statusEl) {
-                    statusEl.textContent = 'Failed';
-                    statusEl.className = 'text-neo-red text-[9px] font-mono uppercase tracking-widest';
-                }
-            }
-        }
-
-        // Call on page load
-        fetchGitHubStats();
-        fetchGitHubBadges();
-
-        // Fetch LeetCode Badges
-        async function fetchLeetCodeBadges() {
-            try {
-                const username = 'arham43-ops';
-                const response = await fetch(`https://alfa-leetcode-api.onrender.com/${username}/badges`);
-                if (!response.ok) throw new Error('API Error');
-                const data = await response.json();
-
-                const statusEl = document.getElementById('lc-badges-status');
-                const activeContainer = document.getElementById('lc-active-badge');
-                const historyContainer = document.getElementById('lc-history-badges');
-
-                if (statusEl) {
-                    statusEl.textContent = 'Loaded';
-                    statusEl.classList.remove('animate-pulse', 'text-neo-yellow');
-                    statusEl.classList.add('text-neo-green');
-                }
-
-                // Active Badge logic
-                const activeBadge = data.activeBadge;
-                if (activeContainer) {
-                    if (activeBadge && activeBadge.displayName) {
-                        const iconUrl = activeBadge.icon.startsWith('http') ? activeBadge.icon : 'https://leetcode.com' + activeBadge.icon;
-                        activeContainer.innerHTML = `
-                            <div class="relative w-12 h-12 mb-2 group-hover:scale-110 transition-transform">
-                                <img src="${iconUrl}" alt="${activeBadge.displayName}" class="w-full h-full object-contain drop-shadow-[0_0_8px_rgba(255,159,28,0.5)]">
-                            </div>
-                            <span class="text-[10px] font-mono text-white text-center leading-tight max-w-[90px] truncate" title="${activeBadge.displayName}">${activeBadge.displayName}</span>
-                        `;
-                    } else {
-                        activeContainer.innerHTML = `
-                            <i class="ri-lock-2-line text-2xl mb-1 text-gray-500"></i>
-                            <span class="text-[10px] font-mono text-gray-500">Locked</span>
-                        `;
-                    }
-                }
-
-                // History Badges logic
-                const badges = data.badges || [];
-                // Sort by creationDate descending if possible, or just render as is
-                if (historyContainer) {
-                    if (badges.length > 0) {
-                        // Duplicate array to ensure enough items for seamless marquee
-                        const repeatedBadges = [...badges, ...badges, ...badges];
-                        historyContainer.innerHTML = repeatedBadges.map(badge => {
-                            const iconUrl = badge.icon.startsWith('http') ? badge.icon : 'https://leetcode.com' + badge.icon;
-                            return `
-                                <div class="min-w-[70px] flex flex-col items-center group/badge">
-                                    <div class="w-10 h-10 mb-2 relative group-hover/badge:-translate-y-1 transition-transform cursor-pointer border-2 border-transparent hover:border-neo-orange p-0.5 rounded shadow-[0_0_0_rgba(255,159,28,0)] hover:shadow-[2px_2px_0_rgba(255,159,28,1)]">
-                                        <img src="${iconUrl}" alt="${badge.displayName}" class="w-full h-full object-contain drop-shadow-[2px_2px_0_rgba(0,0,0,1)]">
-                                    </div>
-                                    <span class="text-[9px] font-mono text-gray-300 font-bold text-center w-full truncate px-1" title="${badge.displayName}">${badge.displayName}</span>
-                                    <span class="text-[8px] font-mono text-neo-orange mt-1">${badge.creationDate || ''}</span>
-                                </div>
-                            `;
-                        }).join('');
-                    } else {
-                        historyContainer.innerHTML = `
-                            <div class="text-[10px] font-mono text-gray-500 w-full text-center py-4">No history awards</div>
-                        `;
-                    }
-                }
-            } catch (error) {
-                console.error('Error fetching LeetCode badges:', error);
-                const statusEl = document.getElementById('lc-badges-status');
-                if (statusEl) {
-                    statusEl.textContent = 'Loaded'; // Pretend it loaded so layout still looks nice
-                    statusEl.classList.remove('animate-pulse', 'text-neo-yellow', 'text-neo-red');
-                    statusEl.classList.add('text-neo-orange');
-                }
-                const activeContainer = document.getElementById('lc-active-badge');
-                if (activeContainer) {
-                    activeContainer.innerHTML = `
-                        <div class="relative w-12 h-12 mb-2 group-hover:scale-110 transition-transform">
-                            <div class="w-full h-full rounded-full border-2 border-neo-orange flex items-center justify-center bg-neo-orange/10">
-                                <i class="ri-fire-fill text-neo-orange text-2xl drop-shadow-[0_0_8px_rgba(255,159,28,0.5)]"></i>
-                            </div>
-                        </div>
-                        <span class="text-[10px] font-mono text-white text-center leading-tight max-w-[90px] truncate" title="50 Days Badge 2026">50 Days Badge</span>
-                    `;
-                }
-                const historyContainer = document.getElementById('lc-history-badges');
-                if (historyContainer) {
-                    const fallbackBadges = [
-                        { name: "Feb Badge", icon: "ri-vip-diamond-fill", color: "text-neo-blue" },
-                        { name: "Jan Badge", icon: "ri-medal-fill", color: "text-neo-blue" },
-                        { name: "Daily Challenge 100%", icon: "ri-shield-star-fill", color: "text-gray-400" }
-                    ];
-                    const repeatedFallback = [...fallbackBadges, ...fallbackBadges, ...fallbackBadges];
-                    historyContainer.innerHTML = repeatedFallback.map(b => `
-                        <div class="min-w-[70px] flex flex-col items-center group/badge">
-                            <div class="w-10 h-10 mb-2 relative group-hover/badge:-translate-y-1 transition-transform flex items-center justify-center border-2 border-white/20 hover:border-neo-orange hover:shadow-[4px_4px_0_rgba(255,159,28,1)] rounded-full bg-white/5 cursor-pointer">
-                                <i class="${b.icon} ${b.color} text-xl drop-shadow-[2px_2px_0_rgba(0,0,0,1)]"></i>
-                            </div>
-                            <span class="text-[9px] font-mono text-gray-300 font-bold text-center w-full truncate px-1" title="${b.name}">${b.name}</span>
-                        </div>
-                    `).join('');
-                }
-            }
-        }
-
-        fetchLeetCodeBadges();
-
-        // Scroll Reveal Logic
+        // Scroll Reveal
         const revealElements = document.querySelectorAll('.reveal');
         const revealObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
@@ -1703,15 +648,112 @@
 
         revealElements.forEach(el => revealObserver.observe(el));
 
-        // Scroll Progress Bar
-        window.onscroll = function () {
-            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-            let scrolled = (winScroll / height) * 100;
-            document.getElementById("progressBar").style.width = scrolled + "%";
-        };
+        // ==========================================
+        // THREE.JS 3D SCENE & GEOMETRY GENERATOR
+        // ==========================================
+        const canvas = document.getElementById('webgl-bg');
+        const scene = new THREE.Scene();
+
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.z = 30;
+
+        const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+        const geometryGroup = new THREE.Group();
+        scene.add(geometryGroup);
+
+        // NeoBrutalist Palette Materials
+        const blackMat = new THREE.MeshBasicMaterial({ color: 0x121212, wireframe: true });
+        const yellowMat = new THREE.MeshBasicMaterial({ color: 0xFBFF48, wireframe: true });
+        const pinkMat = new THREE.MeshBasicMaterial({ color: 0xFF70A6, wireframe: true });
+        const blueMat = new THREE.MeshBasicMaterial({ color: 0x3B82F6, wireframe: true });
+
+        const shapes = [
+            new THREE.BoxGeometry(3.5, 3.5, 3.5),
+            new THREE.IcosahedronGeometry(3, 0),
+            new THREE.OctahedronGeometry(3, 0),
+            new THREE.TorusGeometry(2.5, 0.8, 8, 16)
+        ];
+
+        const mats = [blackMat, yellowMat, pinkMat, blueMat];
+
+        // Generate Random Floating 3D Geometries
+        for (let i = 0; i < 28; i++) {
+            const geom = shapes[Math.floor(Math.random() * shapes.length)];
+            const mat = mats[Math.floor(Math.random() * mats.length)];
+            const mesh = new THREE.Mesh(geom, mat);
+
+            mesh.position.x = (Math.random() - 0.5) * 75;
+            mesh.position.y = (Math.random() - 0.5) * 75;
+            mesh.position.z = (Math.random() - 0.5) * 35;
+
+            mesh.rotation.x = Math.random() * Math.PI;
+            mesh.rotation.y = Math.random() * Math.PI;
+
+            mesh.userData = {
+                rotSpeedX: (Math.random() - 0.5) * 0.015,
+                rotSpeedY: (Math.random() - 0.5) * 0.015
+            };
+
+            geometryGroup.add(mesh);
+        }
+
+        // Mouse Parallax Effect
+        let mouseX = 0, mouseY = 0;
+        let targetX = 0, targetY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = (e.clientX / window.innerWidth) - 0.5;
+            mouseY = (e.clientY / window.innerHeight) - 0.5;
+        });
+
+        function animate3D() {
+            requestAnimationFrame(animate3D);
+
+            targetX += (mouseX - targetX) * 0.05;
+            targetY += (mouseY - targetY) * 0.05;
+
+            geometryGroup.rotation.y = targetX * 0.6;
+            geometryGroup.rotation.x = targetY * 0.6 + (window.scrollY * 0.0003);
+
+            geometryGroup.children.forEach(child => {
+                child.rotation.x += child.userData.rotSpeedX;
+                child.rotation.y += child.userData.rotSpeedY;
+            });
+
+            renderer.render(scene, camera);
+        }
+
+        animate3D();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // ==========================================
+        // 3D CARD TILT ON HOVER (VANILLA JS)
+        // ==========================================
+        document.querySelectorAll('.card-3d').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left - (rect.width / 2);
+                const y = e.clientY - rect.top - (rect.height / 2);
+
+                const rotateX = (-y / rect.height) * 10;
+                const rotateY = (x / rect.width) * 10;
+
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(8px)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0px)';
+            });
+        });
     </script>
 </body>
-
 
 </html>
